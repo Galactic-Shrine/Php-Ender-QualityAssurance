@@ -63,9 +63,24 @@ final class SqliteSessionTest extends TestCase
         $Stale = $Manager->Start($Session->Id());
         $OldId = $Session->Id();
         $Manager->Invalidate($Session);
+
+        self::assertNotSame($OldId, $Session->Id());
+        self::assertNull($Storage->Read($OldId), 'Logout must delete the old session.');
         self::assertTrue($Manager->Start($OldId)->IsNew());
-        try { $Manager->Save($Stale); self::fail('Revoked session was resurrected'); }
-        catch (SessionConflictException) {}
+
+        // A stale read-only request must be a no-op, not a conflict or a recreation.
+        self::assertFalse($Stale->IsDirty());
+        $Manager->Save($Stale);
+        self::assertNull($Storage->Read($OldId), 'A read-only stale request recreated the revoked session.');
+
+        // A stale request that attempts a write must be rejected by SQLite CAS.
+        $Stale->Set('attempt', 'write');
+        try {
+            $Manager->Save($Stale);
+            self::fail('A stale write to a revoked session should be rejected.');
+        } catch (SessionConflictException) {
+            self::assertNull($Storage->Read($OldId), 'A stale write recreated the revoked session.');
+        }
     }
 
     public function testInMemoryStorageEnforcesConcurrentSessionRevision(): void
