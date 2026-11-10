@@ -29,7 +29,10 @@
     "ender/security-csrf": "^0.1",
     "ender/authentication": "^0.1",
     "ender/http-session": "^0.1",
-    "ender/http-security": "^0.1"
+    "ender/http-security": "^0.1",
+    "ender/rate-limiter": "^0.1",
+    "ender/authentication-rate-limiter": "^0.1",
+    "ender/http-rate-limiter": "^0.1"
   },
   "repositories": [
     {
@@ -55,7 +58,8 @@
           "ender/security": "0.1.0",
           "ender/session": "0.1.0",
           "ender/security-csrf": "0.1.0",
-          "ender/authentication": "0.1.0"
+          "ender/authentication": "0.1.0",
+          "ender/rate-limiter": "0.1.0"
         }
       }
     },
@@ -68,7 +72,11 @@
           "ender/identity-gsid": "0.1.0",
           "ender/messenger-sqlite": "0.1.0",
           "ender/http-session": "0.1.0",
-          "ender/http-security": "0.1.0"
+          "ender/http-security": "0.1.0",
+          "ender/rate-limiter-sqlite": "0.1.0",
+          "ender/authentication-rate-limiter": "0.1.0",
+          "ender/http-rate-limiter": "0.1.0",
+          "ender/session-sqlite": "0.1.0"
         }
       }
     },
@@ -115,6 +123,8 @@
   },
   "require-dev": {
     "phpunit/phpunit": "^13.4",
-    "ender/messenger-sqlite": "^0.1"
+    "ender/messenger-sqlite": "^0.1",
+    "ender/rate-limiter-sqlite": "^0.1",
+    "ender/session-sqlite": "^0.1"
   }
 }
