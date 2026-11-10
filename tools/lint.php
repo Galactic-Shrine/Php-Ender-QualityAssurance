@@ -5,7 +5,7 @@ declare(strict_types=1);
 $Root = dirname(__DIR__);
 $Count = 0;
 $Failed = 0;
-foreach ([$Root . '/src', $Root . '/tests', $Root . '/tools', $Root . '/examples', $Root . '/projects/OdysseyTE/src', $Root . '/projects/OdysseyTE/tests', $Root . '/skeletons/web'] as $Directory) {
+foreach ([$Root . '/src', $Root . '/tests', $Root . '/tools', $Root . '/examples', $Root . '/projects/OdysseyTE/src', $Root . '/projects/OdysseyTE/tests', $Root . '/projects/OdysseyTEAdmin/src', $Root . '/projects/OdysseyTEAdmin/tests', $Root . '/skeletons/web'] as $Directory) {
     if (!is_dir($Directory)) { continue; }
     $Iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($Directory, FilesystemIterator::SKIP_DOTS));
     foreach ($Iterator as $File) {

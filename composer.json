@@ -37,7 +37,8 @@
     "ender/worker": "^0.1",
     "galactic-shrine/odyssey": "^0.1",
     "galactic-shrine/translation-contracts": "^0.1",
-    "php": "^8.4"
+    "php": "^8.4",
+    "ender/asset": "^0.1"
   },
   "repositories": [
     {
@@ -65,7 +66,8 @@
           "ender/security-csrf": "0.1.0",
           "ender/authentication": "0.1.0",
           "ender/rate-limiter": "0.1.0",
-          "ender/template": "0.1.0"
+          "ender/template": "0.1.0",
+          "ender/asset": "0.1.0"
         }
       }
     },
@@ -132,6 +134,16 @@
         "symlink": true,
         "versions": {
           "galactic-shrine/odyssey": "0.1.0"
+        }
+      }
+    },
+    {
+      "type": "path",
+      "url": "projects/OdysseyTEAdmin",
+      "options": {
+        "symlink": true,
+        "versions": {
+          "galactic-shrine/odyssey-admin": "0.1.0"
         }
       }
     }

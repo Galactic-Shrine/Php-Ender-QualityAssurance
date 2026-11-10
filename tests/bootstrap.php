@@ -41,3 +41,11 @@ spl_autoload_register(static function (string $Class) use ($Root): void {
     $File = $Root . '/projects/OdysseyTE/src/' . str_replace('\\', '/', substr($Class, strlen($Prefix))) . '.php';
     if (is_file($File)) { require $File; }
 });
+
+// Optional Odyssey administration is not installed with Ender webapp by default.
+spl_autoload_register(static function (string $Class) use ($Root): void {
+    $Prefix = 'GalacticShrine\\Odyssey\\Admin\\';
+    if (!str_starts_with($Class, $Prefix)) { return; }
+    $File = $Root . '/projects/OdysseyTEAdmin/src/' . str_replace('\\', '/', substr($Class, strlen($Prefix))) . '.php';
+    if (is_file($File)) { require $File; }
+});

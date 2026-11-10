@@ -21,11 +21,13 @@ final class WebAppOdysseyTest extends TestCase
             self::assertInstanceOf(Environment::class, $Container->Get(Environment::class));
             self::assertInstanceOf(TemplateEngineInterface::class, $Container->Get(TemplateEngineInterface::class));
             self::assertInstanceOf(TemplateRenderer::class, $Container->Get(TemplateRenderer::class));
-            $App->Router()->Add(['GET'], '/', fn () => $App->View('home.odyssey', ['title' => '<Web>']));
+            $App->Router()->Add(['GET'], '/', fn () => $App->View('home.odyssey', ['locale' => 'en', 'features' => []]));
             $Response = $App->Handle(new Request('GET', '/'));
             self::assertSame(200, $Response->StatusCode);
             self::assertSame('text/html; charset=UTF-8', $Response->Header('content-type'));
-            self::assertStringContainsString('&lt;Web&gt;', $Response->Content);
+            self::assertStringContainsString('Odyssey TE', $Response->Content);
+            self::assertStringContainsString('href="/assets/css/ender.css"', $Response->Content);
+            self::assertSame('&lt;Web&gt;', $Container->Get(Environment::class)->RenderString('{{ title }}', ['title' => '<Web>']));
             self::assertSame('nosniff', $Response->Header('x-content-type-options'));
         } finally { $App->Terminate(); }
     }
@@ -60,5 +62,27 @@ final class WebAppOdysseyTest extends TestCase
             }
         };
         self::assertSame('page:Ender', (new TemplateRenderer($Engine))->Render('page', ['name' => 'Ender']));
+    }
+
+    public function testAssetsRejectTraversalAndExternalUrls(): void
+    {
+        $Assets = new \GalacticShrine\Ender\Asset\AssetManager('/assets', 'v1');
+        self::assertSame('/assets/css/ender.css?v=v1', $Assets->Url('css/ender.css'));
+        foreach (['../.env', 'https://other.test/a.css', '/admin.css', 'css//a.css', 'css/%2e%2e/x'] as $Invalid) {
+            try { $Assets->Url($Invalid); self::fail('Invalid URL was accepted: ' . $Invalid); }
+            catch (\InvalidArgumentException) { self::assertTrue(true); }
+        }
+    }
+
+    public function testTranslationFilterAcceptsParameterArraysAndEscapesOutput(): void
+    {
+        $Root = dirname(__DIR__);
+        $App = WebAppFactory::Create($Root, $Root . '/examples/webapp/templates', LoadDotenv: false, Locale: 'fr');
+        try {
+            $Text = $App->Runtime()->Services()->Get(TextManager::class);
+            $Text->addText('fr', 'welcome.named', 'Bonjour {name}');
+            self::assertSame('Bonjour &lt;Ada&gt;', $App->Runtime()->Services()->Get(Environment::class)
+                ->RenderString('{{ "welcome.named" | trans("messages", params) }}', ['params' => ['name' => '<Ada>']]));
+        } finally { $App->Terminate(); }
     }
 }
