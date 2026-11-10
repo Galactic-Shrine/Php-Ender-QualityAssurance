@@ -23,7 +23,8 @@
     "ender/event-dispatcher": "^0.1",
     "ender/plugins": "^0.1",
     "ender/messenger": "^0.1",
-    "ender/worker": "^0.1"
+    "ender/worker": "^0.1",
+    "ender/security": "^0.1"
   },
   "repositories": [
     {
@@ -45,7 +46,8 @@
           "ender/event-dispatcher": "0.1.0",
           "ender/plugins": "0.1.0",
           "ender/messenger": "0.1.0",
-          "ender/worker": "0.1.0"
+          "ender/worker": "0.1.0",
+          "ender/security": "0.1.0"
         }
       }
     },
@@ -55,7 +57,8 @@
       "options": {
         "symlink": true,
         "versions": {
-          "ender/identity-gsid": "0.1.0"
+          "ender/identity-gsid": "0.1.0",
+          "ender/messenger-sqlite": "0.1.0"
         }
       }
     },
@@ -93,10 +96,15 @@
     }
   ],
   "scripts": {
-    "test": "@php tests/run.php",
-    "lint": "@php tools/lint.php"
+    "test": "@php vendor/bin/phpunit --configuration phpunit.xml",
+    "lint": "@php tools/lint.php",
+    "test:coverage": "@php vendor/bin/phpunit --configuration phpunit.xml --coverage-text"
   },
   "config": {
     "sort-packages": true
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^13.4",
+    "ender/messenger-sqlite": "^0.1"
   }
 }

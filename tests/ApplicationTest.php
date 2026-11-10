@@ -2,8 +2,15 @@
 
 declare(strict_types=1);
 
-require __DIR__ . '/legacy.php';
 
+use PHPUnit\Framework\TestCase;
+use function GalacticShrine\Ender\Tests\Support\same;
+use function GalacticShrine\Ender\Tests\Support\check;
+use function GalacticShrine\Ender\Tests\Support\throws;
+use function GalacticShrine\Ender\Tests\Support\sampleDir;
+use function GalacticShrine\Ender\Tests\Support\withTmp;
+use function GalacticShrine\Ender\Tests\Support\TestIds;
+use function GalacticShrine\Ender\Tests\Support\TestPlugin;
 use GalacticShrine\Ender\Dotenv\Dotenv;
 use GalacticShrine\Ender\Dotenv\Exception\DotenvException;
 use GalacticShrine\Ender\DependencyInjection\Container;
@@ -26,7 +33,11 @@ use GalacticShrine\Ender\HttpFoundation\JsonResponse;
 use GalacticShrine\Ender\Routing\Router;
 use GalacticShrine\Ender\HttpKernel\HttpKernel;
 
-trial('Translation contracts and TextManager translation', static function (): void {
+final class ApplicationTest extends TestCase
+{
+    /** Translation contracts and TextManager translation */
+    public function test01TranslationContractsAndTextManagerTranslation(): void
+    {
     $Texts = new \GalacticShrine\Ender\TextManager\TextManager('en');
     check($Texts instanceof TranslatorInterface);
     $Texts->addText('fr', 'ender.config.file_not_found', 'Fichier {filename} introuvable');
@@ -35,9 +46,11 @@ trial('Translation contracts and TextManager translation', static function (): v
     same($Texts->Translate('ender.config.file_not_found', ['filename' => 'a.json'], 'es'), 'File a.json not found');
     same((new TranslatableMessage('ender.config.file_not_found', ['filename' => 'a.json'], 'Missing {filename}'))->Render($Texts, 'fr'), 'Fichier a.json introuvable');
     same((new TranslatableMessage('missing.key', ['name' => 'x'], 'No {name}'))->Render($Texts, 'fr'), 'No x');
-});
+    }
 
-trial('All exception types can be safely localized at presentation boundary', static function (): void {
+    /** All exception types can be safely localized at presentation boundary */
+    public function test02AllExceptionTypesCanBeSafelyLocalizedAtPresentationBoundary(): void
+    {
     $Texts = new \GalacticShrine\Ender\TextManager\TextManager('en');
     $Texts->addText('fr', 'ender.config.error', 'Erreur de configuration.', 'exceptions');
     $Texts->addText('en', 'ender.error.generic', 'An unexpected error occurred.', 'exceptions');
@@ -47,9 +60,11 @@ trial('All exception types can be safely localized at presentation boundary', st
     same($Resolver->Resolve(new \GalacticShrine\Ender\Config\Exception\ConfigException('private details'), $Texts, 'fr'), 'Erreur de configuration.');
     same($Resolver->Resolve(new RuntimeException('secret:abc'), $Texts, 'en'), 'An unexpected error occurred.');
     same($Resolver->Resolve(new \GalacticShrine\Ender\ExceptionBundle\Exception\LocalizedException('ender.error.generic'), $Texts, 'en'), 'An unexpected error occurred.');
-});
+    }
 
-trial('Dotenv quoted, unquoted, comments, exports and references', static function (): void {
+    /** Dotenv quoted, unquoted, comments, exports and references */
+    public function test03DotenvQuotedUnquotedCommentsExportsAndReferences(): void
+    {
     $Text = <<<'ENV'
 # Intro
 export APP_NAME="Galactic Shrine"
@@ -68,9 +83,11 @@ ENV;
     same($Parsed['EMPTY'], '');
     throws(DotenvException::class, static fn () => (new Dotenv())->Parse('INVALID-LINE'));
     throws(DotenvException::class, static fn () => (new Dotenv())->Parse('X="unterminated'));
-});
+    }
 
-trial('Dotenv Symfony-like precedence and existing environment protection', static function (): void {
+    /** Dotenv Symfony-like precedence and existing environment protection */
+    public function test04DotenvSymfonyLikePrecedenceAndExistingEnvironmentProtection(): void
+    {
     withTmp(static function (string $Dir): void {
         file_put_contents($Dir . '/.env', "ENDER_TEST_ENV=base\nAPP_ENV=dev\nENDER_TEST_FOO=root\n");
         file_put_contents($Dir . '/.env.local', "ENDER_TEST_FOO=local\n");
@@ -97,9 +114,11 @@ trial('Dotenv Symfony-like precedence and existing environment protection', stat
             }
         }
     });
-});
+    }
 
-trial('Dotenv test environment skips .env.local', static function (): void {
+    /** Dotenv test environment skips .env.local */
+    public function test05DotenvTestEnvironmentSkipsEnvLocal(): void
+    {
     withTmp(static function (string $Dir): void {
         file_put_contents($Dir . '/.env', "ENDER_TEST_SPECIAL=base\nAPP_ENV=test\n");
         file_put_contents($Dir . '/.env.local', "ENDER_TEST_SPECIAL=local\n");
@@ -115,9 +134,11 @@ trial('Dotenv test environment skips .env.local', static function (): void {
             unset($_ENV['ENDER_TEST_SPECIAL'], $_SERVER['ENDER_TEST_SPECIAL']);
         }
     });
-});
+    }
 
-trial('DI container singleton, transient, alias and cycle checks', static function (): void {
+    /** DI container singleton, transient, alias and cycle checks */
+    public function test06DIContainerSingletonTransientAliasAndCycleChecks(): void
+    {
     $Container = new Container();
     $Count = 0;
     $Container->Factory('shared', static function (Container $C) use (&$Count): object {
@@ -135,9 +156,11 @@ trial('DI container singleton, transient, alias and cycle checks', static functi
     throws(ContainerException::class, static fn () => $Container->Get('a'));
     $Container->Alias('foo', 'bar'); $Container->Alias('bar', 'foo');
     throws(ContainerException::class, static fn () => $Container->Get('foo'));
-});
+    }
 
-trial('Identity manager switches providers without changing business APIs', static function (): void {
+    /** Identity manager switches providers without changing business APIs */
+    public function test07IdentityManagerSwitchesProvidersWithoutChangingBusinessAPIs(): void
+    {
     $Manager = new IdentityManager();
     throws(IdentityException::class, static fn () => $Manager->Generate());
     $Factory = new class implements IdentifierFactoryInterface {
@@ -156,28 +179,34 @@ trial('Identity manager switches providers without changing business APIs', stat
     same($Manager->Generate()->ToStorageString(), 'id-1');
     same($Manager->FromString('id-20')->GetType(), 'custom');
     throws(IdentityException::class, static fn () => $Manager->Select('missing'));
-});
+    }
 
-trial('Framework bundle provides GsId by default without Symfony/Twig', static function (): void {
+    /** Framework bundle provides GsId by default without Symfony/Twig */
+    public function test08FrameworkBundleProvidesGsIdByDefaultWithoutSymfonyTwig(): void
+    {
     $Runtime = \GalacticShrine\Ender\FrameworkBundle\FrameworkFactory::Create(sys_get_temp_dir(), false);
     $Identity = $Runtime->Services()->Get(IdentityManager::class);
     same($Identity->GetProvider(), 'gsid');
     same($Runtime->Services()->Get(\GalacticShrine\Ender\Config\ConfigRepository::class)->all(), []);
     check($Runtime->Services()->Get(\GalacticShrine\Ender\TextManager\TextManager::class) instanceof TranslatorInterface);
-});
+    }
 
-trial('GsId bridge integration when Composer dependency is installed', static function (): void {
+    /** GsId bridge integration when Composer dependency is installed */
+    public function test09GsIdBridgeIntegrationWhenComposerDependencyIsInstalled(): void
+    {
     if (!class_exists(\GalacticShrine\GsId\GsId::class)) {
-        skip('galactic-shrine/gsid not installed; run composer install to test integration');
+        $this->markTestSkipped('galactic-shrine/gsid not installed; run composer install to test integration');
     }
     $Factory = new \GalacticShrine\Ender\Bridge\GsId\GsIdFactory();
     $Id = $Factory->Generate();
     same($Id->GetType(), 'gsid');
     same(strlen($Id->ToStorageString()), 64);
     same($Factory->FromString((string) $Id)->ToStorageString(), $Id->ToStorageString());
-});
+    }
 
-trial('Runtime boot without HTTP server', static function (): void {
+    /** Runtime boot without HTTP server */
+    public function test10RuntimeBootWithoutHTTPServer(): void
+    {
     withTmp(static function (string $Dir): void {
         file_put_contents($Dir . '/.env', "ENDER_RUNTIME_X=okay\n");
         $Runtime = new Runtime($Dir);
@@ -188,9 +217,11 @@ trial('Runtime boot without HTTP server', static function (): void {
         same($Runtime->Services()->Get(Runtime::class), $Runtime);
         unset($_ENV['ENDER_RUNTIME_X'], $_SERVER['ENDER_RUNTIME_X']);
     });
-});
+    }
 
-trial('Console application and console output', static function (): void {
+    /** Console application and console output */
+    public function test11ConsoleApplicationAndConsoleOutput(): void
+    {
     $Application = new Application();
     $Application->Add(new class implements CommandInterface {
         public function GetName(): string { return 'greet:user'; }
@@ -205,9 +236,11 @@ trial('Console application and console output', static function (): void {
     same($Output->GetStdout(), "Hello James\n");
     same($Application->Run(['unknown'], $Output), 1);
     check(str_contains($Output->GetStderr(), 'Unknown command'));
-});
+    }
 
-trial('HTTP routing, JSON response, parameter matching and 405/404', static function (): void {
+    /** HTTP routing, JSON response, parameter matching and 405/404 */
+    public function test12HTTPRoutingJSONResponseParameterMatchingAnd405404(): void
+    {
     $Router = new Router();
     $Router->Add(['GET'], '/users/{id}', static fn (Request $Request, array $Params): Response => new JsonResponse(['id' => $Params['id']]));
     $Kernel = new HttpKernel($Router);
@@ -219,10 +252,6 @@ trial('HTTP routing, JSON response, parameter matching and 405/404', static func
     $Router->Add(['GET'], '/broken', static fn (): string => 'bad');
     same($Kernel->Handle(new Request('GET', '/broken'))->StatusCode, 500);
     throws(InvalidArgumentException::class, static fn () => new Response('ok', 200, ['test' => "bad\r\nInjected:1"]));
-});
+    }
 
-require __DIR__ . '/alpha2.php';
-
-$total = $success + $failed + $skipped;
-echo "\nFinal results: {$success} passed, {$skipped} skipped, {$failed} failed ({$total} checks).\n";
-exit($failed === 0 ? 0 : 1);
+}
