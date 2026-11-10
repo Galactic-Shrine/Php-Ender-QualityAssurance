@@ -51,29 +51,30 @@ final class SqliteMessengerTest extends TestCase
     public function testExpiredLeaseCanBeRecoveredButOriginalOwnerCannotAcknowledge(): void
     {
         $this->CheckExtension();
-        withTmp(function (string $Directory): void {
-            $Now = 100;
-            $Clock = static function () use (&$Now): int { return $Now; };
-            $Ids = TestIds();
-            $A = new SqliteTransport(new PDO('sqlite:' . $Directory . '/queue.db'), $Ids, $this->Codec(), VisibilityTimeout: 5, Clock: $Clock);
-            try {
-                $B = new SqliteTransport(new PDO('sqlite:' . $Directory . '/queue.db'), $Ids, $this->Codec(), VisibilityTimeout: 5, Clock: $Clock);
-                $A->Send((new EnvelopeFactory($Ids))->Wrap(new ExampleOrderMessage(2, 'ready')));
-                $ClaimA = $A->Receive();
-                self::assertNotNull($ClaimA);
-                self::assertNull($B->Receive());
-                $Now += 6;
-                $ClaimB = $B->Receive();
-                self::assertNotNull($ClaimB);
-                self::assertSame($ClaimA->Id->ToStorageString(), $ClaimB->Id->ToStorageString());
-                throws(LogicException::class, static fn () => $A->Acknowledge($ClaimA));
-                $B->Acknowledge($ClaimB);
-                self::assertNull($A->Receive());
-            } finally {
-                unset($A, $B);
-                gc_collect_cycles();
-            }
-        });
+
+        // This scenario tests competing transport instances and claim tokens, not
+        // persistence across database connections (covered by the preceding test).
+        // A shared in-memory PDO connection also prevents PHPUnit/Windows from
+        // keeping a temporary .db file locked while exception traces are retained.
+        $Database = new PDO('sqlite::memory:');
+        $Now = 100;
+        $Clock = static function () use (&$Now): int { return $Now; };
+        $Ids = TestIds();
+        $A = new SqliteTransport($Database, $Ids, $this->Codec(), VisibilityTimeout: 5, Clock: $Clock);
+        $B = new SqliteTransport($Database, $Ids, $this->Codec(), VisibilityTimeout: 5, Clock: $Clock);
+
+        $A->Send((new EnvelopeFactory($Ids))->Wrap(new ExampleOrderMessage(2, 'ready')));
+        $ClaimA = $A->Receive();
+        self::assertNotNull($ClaimA);
+        self::assertNull($B->Receive());
+
+        $Now += 6;
+        $ClaimB = $B->Receive();
+        self::assertNotNull($ClaimB);
+        self::assertSame($ClaimA->Id->ToStorageString(), $ClaimB->Id->ToStorageString());
+        throws(LogicException::class, static fn () => $A->Acknowledge($ClaimA));
+        $B->Acknowledge($ClaimB);
+        self::assertNull($A->Receive());
     }
 
     public function testRejectAndMaxAttemptsProduceDeadLetters(): void
