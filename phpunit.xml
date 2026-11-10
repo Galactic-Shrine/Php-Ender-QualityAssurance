@@ -9,11 +9,13 @@
     <testsuites>
         <testsuite name="Ender Framework">
             <directory suffix="Test.php">tests</directory>
+            <directory suffix="Test.php">projects/OdysseyTE/tests</directory>
         </testsuite>
     </testsuites>
     <source>
         <include>
             <directory suffix=".php">src/GalacticShrine/Ender</directory>
+            <directory suffix=".php">projects/OdysseyTE/src</directory>
         </include>
     </source>
 </phpunit>

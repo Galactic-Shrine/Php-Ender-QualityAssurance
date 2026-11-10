@@ -33,3 +33,11 @@ require_once __DIR__ . '/Support/Fixtures.php';
 require_once __DIR__ . '/Support/ExampleOrderMessage.php';
 
 require_once __DIR__ . '/Support/FakeRedisClient.php';
+
+// Standalone Odyssey project is developed in the workspace, not in Ender's src/.
+spl_autoload_register(static function (string $Class) use ($Root): void {
+    $Prefix = 'GalacticShrine\\Odyssey\\';
+    if (!str_starts_with($Class, $Prefix)) { return; }
+    $File = $Root . '/projects/OdysseyTE/src/' . str_replace('\\', '/', substr($Class, strlen($Prefix))) . '.php';
+    if (is_file($File)) { require $File; }
+});

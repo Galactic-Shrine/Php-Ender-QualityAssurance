@@ -4,35 +4,40 @@
   "type": "project",
   "license": "BSD-3-Clause",
   "require": {
-    "php": "^8.4",
-    "ender/config": "^0.1",
-    "ender/text-manager": "^0.1",
-    "ender/exception-bundle": "^0.1",
-    "galactic-shrine/translation-contracts": "^0.1",
-    "ender/identity-contracts": "^0.1",
-    "ender/dotenv": "^0.1",
-    "ender/dependency-injection": "^0.1",
-    "ender/identity": "^0.1",
-    "ender/identity-gsid": "^0.1",
-    "ender/runtime": "^0.1",
-    "ender/console": "^0.1",
-    "ender/http-foundation": "^0.1",
-    "ender/routing": "^0.1",
-    "ender/http-kernel": "^0.1",
-    "ender/framework-bundle": "^0.1",
-    "ender/event-dispatcher": "^0.1",
-    "ender/plugins": "^0.1",
-    "ender/messenger": "^0.1",
-    "ender/worker": "^0.1",
-    "ender/security": "^0.1",
-    "ender/session": "^0.1",
-    "ender/security-csrf": "^0.1",
     "ender/authentication": "^0.1",
-    "ender/http-session": "^0.1",
-    "ender/http-security": "^0.1",
-    "ender/rate-limiter": "^0.1",
     "ender/authentication-rate-limiter": "^0.1",
-    "ender/http-rate-limiter": "^0.1"
+    "ender/config": "^0.1",
+    "ender/console": "^0.1",
+    "ender/dependency-injection": "^0.1",
+    "ender/dotenv": "^0.1",
+    "ender/event-dispatcher": "^0.1",
+    "ender/exception-bundle": "^0.1",
+    "ender/framework-bundle": "^0.1",
+    "ender/http-foundation": "^0.1",
+    "ender/http-kernel": "^0.1",
+    "ender/http-rate-limiter": "^0.1",
+    "ender/http-security": "^0.1",
+    "ender/http-session": "^0.1",
+    "ender/identity": "^0.1",
+    "ender/identity-contracts": "^0.1",
+    "ender/identity-gsid": "^0.1",
+    "ender/messenger": "^0.1",
+    "ender/odyssey-bridge": "^0.1",
+    "ender/plugins": "^0.1",
+    "ender/rate-limiter": "^0.1",
+    "ender/routing": "^0.1",
+    "ender/runtime": "^0.1",
+    "ender/security": "^0.1",
+    "ender/security-csrf": "^0.1",
+    "ender/session": "^0.1",
+    "ender/template": "^0.1",
+    "ender/text-manager": "^0.1",
+    "ender/webapp": "^0.1",
+    "ender/webapp-bundle": "^0.1",
+    "ender/worker": "^0.1",
+    "galactic-shrine/odyssey": "^0.1",
+    "galactic-shrine/translation-contracts": "^0.1",
+    "php": "^8.4"
   },
   "repositories": [
     {
@@ -59,7 +64,8 @@
           "ender/session": "0.1.0",
           "ender/security-csrf": "0.1.0",
           "ender/authentication": "0.1.0",
-          "ender/rate-limiter": "0.1.0"
+          "ender/rate-limiter": "0.1.0",
+          "ender/template": "0.1.0"
         }
       }
     },
@@ -80,7 +86,8 @@
           "ender/redis-client": "0.1.0",
           "ender/session-redis": "0.1.0",
           "ender/messenger-redis": "0.1.0",
-          "ender/messenger-rabbitmq": "0.1.0"
+          "ender/messenger-rabbitmq": "0.1.0",
+          "ender/odyssey-bridge": "0.1.0"
         }
       }
     },
@@ -91,7 +98,8 @@
         "symlink": true,
         "versions": {
           "ender/exception-bundle": "0.1.0",
-          "ender/framework-bundle": "0.1.0"
+          "ender/framework-bundle": "0.1.0",
+          "ender/webapp-bundle": "0.1.0"
         }
       }
     },
@@ -112,7 +120,18 @@
       "options": {
         "symlink": true,
         "versions": {
-          "ender/framework": "0.1.0"
+          "ender/framework": "0.1.0",
+          "ender/webapp": "0.1.0"
+        }
+      }
+    },
+    {
+      "type": "path",
+      "url": "projects/OdysseyTE",
+      "options": {
+        "symlink": true,
+        "versions": {
+          "galactic-shrine/odyssey": "0.1.0"
         }
       }
     }
