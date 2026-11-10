@@ -221,6 +221,8 @@ trial('HTTP routing, JSON response, parameter matching and 405/404', static func
     throws(InvalidArgumentException::class, static fn () => new Response('ok', 200, ['test' => "bad\r\nInjected:1"]));
 });
 
+require __DIR__ . '/alpha2.php';
+
 $total = $success + $failed + $skipped;
 echo "\nFinal results: {$success} passed, {$skipped} skipped, {$failed} failed ({$total} checks).\n";
 exit($failed === 0 ? 0 : 1);

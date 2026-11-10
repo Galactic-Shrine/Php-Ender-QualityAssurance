@@ -19,7 +19,11 @@
     "ender/http-foundation": "^0.1",
     "ender/routing": "^0.1",
     "ender/http-kernel": "^0.1",
-    "ender/framework-bundle": "^0.1"
+    "ender/framework-bundle": "^0.1",
+    "ender/event-dispatcher": "^0.1",
+    "ender/plugins": "^0.1",
+    "ender/messenger": "^0.1",
+    "ender/worker": "^0.1"
   },
   "repositories": [
     {
@@ -37,7 +41,11 @@
           "ender/console": "0.1.0",
           "ender/http-foundation": "0.1.0",
           "ender/routing": "0.1.0",
-          "ender/http-kernel": "0.1.0"
+          "ender/http-kernel": "0.1.0",
+          "ender/event-dispatcher": "0.1.0",
+          "ender/plugins": "0.1.0",
+          "ender/messenger": "0.1.0",
+          "ender/worker": "0.1.0"
         }
       }
     },
