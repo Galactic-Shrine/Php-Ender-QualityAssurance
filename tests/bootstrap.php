@@ -31,3 +31,5 @@ spl_autoload_register(static function (string $Class) use ($Maps): void {
 require_once __DIR__ . '/Support/Assertions.php';
 require_once __DIR__ . '/Support/Fixtures.php';
 require_once __DIR__ . '/Support/ExampleOrderMessage.php';
+
+require_once __DIR__ . '/Support/FakeRedisClient.php';

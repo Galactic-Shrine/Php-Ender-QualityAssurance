@@ -76,7 +76,11 @@
           "ender/rate-limiter-sqlite": "0.1.0",
           "ender/authentication-rate-limiter": "0.1.0",
           "ender/http-rate-limiter": "0.1.0",
-          "ender/session-sqlite": "0.1.0"
+          "ender/session-sqlite": "0.1.0",
+          "ender/redis-client": "0.1.0",
+          "ender/session-redis": "0.1.0",
+          "ender/messenger-redis": "0.1.0",
+          "ender/messenger-rabbitmq": "0.1.0"
         }
       }
     },
@@ -116,7 +120,8 @@
   "scripts": {
     "test": "@php vendor/bin/phpunit --configuration phpunit.xml",
     "lint": "@php tools/lint.php",
-    "test:coverage": "@php vendor/bin/phpunit --configuration phpunit.xml --coverage-text"
+    "test:coverage": "@php vendor/bin/phpunit --configuration phpunit.xml --coverage-text",
+    "test:integration": "@php vendor/bin/phpunit --configuration phpunit.integration.xml"
   },
   "config": {
     "sort-packages": true
@@ -125,6 +130,10 @@
     "phpunit/phpunit": "^13.4",
     "ender/messenger-sqlite": "^0.1",
     "ender/rate-limiter-sqlite": "^0.1",
-    "ender/session-sqlite": "^0.1"
+    "ender/session-sqlite": "^0.1",
+    "ender/redis-client": "^0.1",
+    "ender/session-redis": "^0.1",
+    "ender/messenger-redis": "^0.1",
+    "ender/messenger-rabbitmq": "^0.1"
   }
 }
