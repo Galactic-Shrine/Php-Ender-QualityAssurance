@@ -29,17 +29,22 @@ final class SqliteMessengerTest extends TestCase
             $Ids = TestIds();
             $Clock = static fn (): int => 1000;
             $Producer = new SqliteTransport(new PDO('sqlite:' . $Database), $Ids, $this->Codec(), Clock: $Clock);
-            $Envelope = (new EnvelopeFactory($Ids))->Wrap(new ExampleOrderMessage(17, 'created'));
-            $Producer->Send($Envelope);
-            self::assertSame(1, $Producer->Count());
-            $Consumer = new SqliteTransport(new PDO('sqlite:' . $Database), $Ids, $this->Codec(), Clock: $Clock);
-            $Fetched = $Consumer->Receive();
-            self::assertNotNull($Fetched);
-            self::assertSame($Envelope->Id->ToStorageString(), $Fetched->Id->ToStorageString());
-            self::assertSame(17, $Fetched->Message->Number);
-            self::assertSame(0, $Producer->Count());
-            $Consumer->Acknowledge($Fetched);
-            self::assertNull($Producer->Receive());
+            try {
+                $Envelope = (new EnvelopeFactory($Ids))->Wrap(new ExampleOrderMessage(17, 'created'));
+                $Producer->Send($Envelope);
+                self::assertSame(1, $Producer->Count());
+                $Consumer = new SqliteTransport(new PDO('sqlite:' . $Database), $Ids, $this->Codec(), Clock: $Clock);
+                $Fetched = $Consumer->Receive();
+                self::assertNotNull($Fetched);
+                self::assertSame($Envelope->Id->ToStorageString(), $Fetched->Id->ToStorageString());
+                self::assertSame(17, $Fetched->Message->Number);
+                self::assertSame(0, $Producer->Count());
+                $Consumer->Acknowledge($Fetched);
+                self::assertNull($Producer->Receive());
+            } finally {
+                unset($Producer, $Consumer);
+                gc_collect_cycles();
+            }
         });
     }
 
@@ -51,18 +56,23 @@ final class SqliteMessengerTest extends TestCase
             $Clock = static function () use (&$Now): int { return $Now; };
             $Ids = TestIds();
             $A = new SqliteTransport(new PDO('sqlite:' . $Directory . '/queue.db'), $Ids, $this->Codec(), VisibilityTimeout: 5, Clock: $Clock);
-            $B = new SqliteTransport(new PDO('sqlite:' . $Directory . '/queue.db'), $Ids, $this->Codec(), VisibilityTimeout: 5, Clock: $Clock);
-            $A->Send((new EnvelopeFactory($Ids))->Wrap(new ExampleOrderMessage(2, 'ready')));
-            $ClaimA = $A->Receive();
-            self::assertNotNull($ClaimA);
-            self::assertNull($B->Receive());
-            $Now += 6;
-            $ClaimB = $B->Receive();
-            self::assertNotNull($ClaimB);
-            self::assertSame($ClaimA->Id->ToStorageString(), $ClaimB->Id->ToStorageString());
-            throws(LogicException::class, static fn () => $A->Acknowledge($ClaimA));
-            $B->Acknowledge($ClaimB);
-            self::assertNull($A->Receive());
+            try {
+                $B = new SqliteTransport(new PDO('sqlite:' . $Directory . '/queue.db'), $Ids, $this->Codec(), VisibilityTimeout: 5, Clock: $Clock);
+                $A->Send((new EnvelopeFactory($Ids))->Wrap(new ExampleOrderMessage(2, 'ready')));
+                $ClaimA = $A->Receive();
+                self::assertNotNull($ClaimA);
+                self::assertNull($B->Receive());
+                $Now += 6;
+                $ClaimB = $B->Receive();
+                self::assertNotNull($ClaimB);
+                self::assertSame($ClaimA->Id->ToStorageString(), $ClaimB->Id->ToStorageString());
+                throws(LogicException::class, static fn () => $A->Acknowledge($ClaimA));
+                $B->Acknowledge($ClaimB);
+                self::assertNull($A->Receive());
+            } finally {
+                unset($A, $B);
+                gc_collect_cycles();
+            }
         });
     }
 

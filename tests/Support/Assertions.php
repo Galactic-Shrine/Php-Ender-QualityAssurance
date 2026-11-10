@@ -45,13 +45,36 @@ function withTmp(Closure $Callback): void
     try {
         $Callback($Dir);
     } finally {
+        // On Windows, SQLite files remain locked until all PDO references are released.
+        gc_collect_cycles();
+
+        // Collect paths first: an open directory iterator can itself block rmdir on Windows.
+        $Paths = [];
         $Files = new \RecursiveIteratorIterator(
             new \RecursiveDirectoryIterator($Dir, \FilesystemIterator::SKIP_DOTS),
             \RecursiveIteratorIterator::CHILD_FIRST,
         );
         foreach ($Files as $File) {
-            $File->isDir() ? rmdir($File->getPathname()) : unlink($File->getPathname());
+            $Paths[] = [$File->getPathname(), $File->isDir()];
         }
-        rmdir($Dir);
+        unset($Files, $File);
+
+        foreach ($Paths as [$Path, $IsDirectory]) {
+            $Removed = false;
+            for ($Attempt = 0; $Attempt < 10; $Attempt++) {
+                $Removed = $IsDirectory ? @rmdir($Path) : @unlink($Path);
+                if ($Removed) {
+                    break;
+                }
+                gc_collect_cycles();
+                usleep(50_000);
+            }
+            if (!$Removed) {
+                throw new \RuntimeException('Unable to clean temporary test path: ' . $Path);
+            }
+        }
+        if (!@rmdir($Dir)) {
+            throw new \RuntimeException('Unable to clean temporary test directory: ' . $Dir);
+        }
     }
 }

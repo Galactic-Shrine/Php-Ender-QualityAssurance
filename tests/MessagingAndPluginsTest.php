@@ -295,6 +295,14 @@ final class MessagingAndPluginsTest extends TestCase
         rewind($Out); rewind($Err);
         same(stream_get_contents($Out), "ready\n");
         same(stream_get_contents($Err), "warning\n");
+        // Buffered and streamed console output must share the same LF convention.
+        $Comparable = new BufferedOutput();
+        $Comparable->Writeln('ready');
+        $Comparable->Writeln('warning', true);
+        rewind($Out);
+        rewind($Err);
+        same(stream_get_contents($Out), $Comparable->GetStdout());
+        same(stream_get_contents($Err), $Comparable->GetStderr());
     } finally { fclose($Out); fclose($Err); }
     }
 
