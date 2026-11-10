@@ -24,7 +24,12 @@
     "ender/plugins": "^0.1",
     "ender/messenger": "^0.1",
     "ender/worker": "^0.1",
-    "ender/security": "^0.1"
+    "ender/security": "^0.1",
+    "ender/session": "^0.1",
+    "ender/security-csrf": "^0.1",
+    "ender/authentication": "^0.1",
+    "ender/http-session": "^0.1",
+    "ender/http-security": "^0.1"
   },
   "repositories": [
     {
@@ -47,7 +52,10 @@
           "ender/plugins": "0.1.0",
           "ender/messenger": "0.1.0",
           "ender/worker": "0.1.0",
-          "ender/security": "0.1.0"
+          "ender/security": "0.1.0",
+          "ender/session": "0.1.0",
+          "ender/security-csrf": "0.1.0",
+          "ender/authentication": "0.1.0"
         }
       }
     },
@@ -58,7 +66,9 @@
         "symlink": true,
         "versions": {
           "ender/identity-gsid": "0.1.0",
-          "ender/messenger-sqlite": "0.1.0"
+          "ender/messenger-sqlite": "0.1.0",
+          "ender/http-session": "0.1.0",
+          "ender/http-security": "0.1.0"
         }
       }
     },
