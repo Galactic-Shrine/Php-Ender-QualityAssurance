@@ -17,6 +17,7 @@
         <include>
             <directory suffix=".php">src/GalacticShrine/Ender</directory>
             <directory suffix=".php">projects/OdysseyTE/src</directory>
+            <directory suffix=".php">projects/OdysseyTEAdmin/src</directory>
         </include>
     </source>
 </phpunit>

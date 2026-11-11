@@ -4,6 +4,7 @@
   "type": "project",
   "license": "BSD-3-Clause",
   "require": {
+    "ender/asset": "^0.1",
     "ender/authentication": "^0.1",
     "ender/authentication-rate-limiter": "^0.1",
     "ender/config": "^0.1",
@@ -37,8 +38,7 @@
     "ender/worker": "^0.1",
     "galactic-shrine/odyssey": "^0.1",
     "galactic-shrine/translation-contracts": "^0.1",
-    "php": "^8.4",
-    "ender/asset": "^0.1"
+    "php": "^8.4"
   },
   "repositories": [
     {
@@ -89,7 +89,8 @@
           "ender/session-redis": "0.1.0",
           "ender/messenger-redis": "0.1.0",
           "ender/messenger-rabbitmq": "0.1.0",
-          "ender/odyssey-bridge": "0.1.0"
+          "ender/odyssey-bridge": "0.1.0",
+          "ender/odyssey-admin-bridge": "0.1.0"
         }
       }
     },
@@ -158,13 +159,15 @@
     "sort-packages": true
   },
   "require-dev": {
-    "phpunit/phpunit": "^13.4",
+    "ender/messenger-rabbitmq": "^0.1",
+    "ender/messenger-redis": "^0.1",
     "ender/messenger-sqlite": "^0.1",
+    "ender/odyssey-admin-bridge": "^0.1",
     "ender/rate-limiter-sqlite": "^0.1",
-    "ender/session-sqlite": "^0.1",
     "ender/redis-client": "^0.1",
     "ender/session-redis": "^0.1",
-    "ender/messenger-redis": "^0.1",
-    "ender/messenger-rabbitmq": "^0.1"
+    "ender/session-sqlite": "^0.1",
+    "galactic-shrine/odyssey-admin": "^0.1",
+    "phpunit/phpunit": "^13.4"
   }
 }
