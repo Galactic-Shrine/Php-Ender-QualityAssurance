@@ -1,0 +1,8 @@
+vendor
+var
+.git
+.phpunit.cache
+.vscode
+.env*
+coverage
+*.zip
