@@ -16,3 +16,5 @@ Les intégrations MySQL, Redis et RabbitMQ nécessitent leurs services et variab
 Alpha.14 : les tests propres à DoctrineGsId et DoctrineConsole restent dans ces projets. La suite commune les inclut ; les scénarios MySQL sont dans integration/DoctrineExtensionsMysqlIntegrationTest.php. Résultats et limites : [VALIDATION-ALPHA14.md](../Php-Ender-Documentation/VALIDATION-ALPHA14.md).
 
 Alpha.15 : la suite inclut les tests du projet Application. Les quinze applications conservent leurs scénarios dans leurs propres tests/smoke.php ; le lanceur Workspace/tools/applications.php les exécute séparément. Les deux profils SQL disposent aussi de tests/database.php. Résultats : [VALIDATION-ALPHA15.md](../Php-Ender-Documentation/VALIDATION-ALPHA15.md).
+
+Alpha.16 : la configuration applicative complète est testée sur JSON, SQLite, YAML et MySQL. Les scénarios des applications utilisent des configurations isolées ; les cycles SQL utilisent réellement le stockage SQL sélectionné. Voir [VALIDATION-ALPHA16.md](../Php-Ender-Documentation/VALIDATION-ALPHA16.md).

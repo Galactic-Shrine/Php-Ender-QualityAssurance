@@ -2097,13 +2097,14 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-Application",
-                "reference": "2e58b7bcf52194493b3701380d160597c7e73a63"
+                "reference": "945bb8c62ed79d38d88f801bc939cec86c33da28"
             },
             "require": {
                 "ender/console": "^0.1",
                 "ender/dependency-injection": "^0.1",
                 "ender/dotenv": "^0.1",
                 "ender/runtime": "^0.1",
+                "ender/storage-config": "^0.1",
                 "php": "^8.4"
             },
             "require-dev": {
@@ -2111,6 +2112,7 @@
                 "phpunit/phpunit": "^13.4"
             },
             "suggest": {
+                "ender/doctrine-dbal": "Required for SQLite/MySQL configuration storage",
                 "ender/http-kernel": "Required for API applications and RouteLoader",
                 "ender/webapp": "Required for WebKernel",
                 "ext-yaml": "Optional YAML application configuration"
@@ -2129,7 +2131,7 @@
             "license": [
                 "BSD-3-Clause"
             ],
-            "description": "Explicit PHP-first application bootstrap, optional YAML, console and web integration.",
+            "description": "Application lifecycle with authoritative MySQL, SQLite, JSON or YAML configuration.",
             "transport-options": {
                 "symlink": true,
                 "relative": true

@@ -52,7 +52,12 @@ final class DoctrineExtensionsMysqlIntegrationTest extends TestCase
             self::assertSame('Parent 🌌', $Loaded->Parent->Label);
             self::assertSame($Id->ToStorageString(), $Connection->fetchOne(
                 'SELECT id FROM ender_gsid_records WHERE id = ?', [$Id], [GsIdType::NAME]));
-            self::assertSame([], $Schema->getUpdateSchemaSql($Metadata));
+            // Compare this fixture's schema only; stored configuration may share the test database.
+            $Configuration = $Connection->getConfiguration();
+            $PreviousFilter = $Configuration->getSchemaAssetsFilter();
+            $Configuration->setSchemaAssetsFilter(static fn (string $Name): bool => $Name === 'ender_gsid_records');
+            try { self::assertSame([], $Schema->getUpdateSchemaSql($Metadata)); }
+            finally { $Configuration->setSchemaAssetsFilter($PreviousFilter); }
             $Loaded->Label = 'Modifié'; $Manager->flush(); $Manager->clear();
             self::assertSame('Modifié', $Manager->find(Record::class, $Id)->Label);
             $Manager->remove($Manager->find(Record::class, $Id)); $Manager->flush();
