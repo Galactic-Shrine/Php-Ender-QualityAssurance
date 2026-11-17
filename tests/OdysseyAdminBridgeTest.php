@@ -13,6 +13,7 @@ use GalacticShrine\Ender\Security\Principal;
 use GalacticShrine\Ender\Session\Session;
 use GalacticShrine\Odyssey\Admin\PluginAdministration;
 use GalacticShrine\Odyssey\Admin\Storage\JsonPluginStateStore;
+use GalacticShrine\Odyssey\Admin\Storage\SqlitePluginStateStore;
 use GalacticShrine\Odyssey\Plugin\PluginManager;
 use GalacticShrine\Odyssey\Plugin\PluginManifest;
 use PHPUnit\Framework\TestCase;
@@ -20,6 +21,61 @@ use function GalacticShrine\Ender\Tests\Support\TestIds;
 
 final class OdysseyAdminBridgeTest extends TestCase
 {
+    public function testSqliteAdministrationExposesUpdatesOnlyAfterAuthorizationAndRejectsStaleEdits(): void
+    {
+        if (!extension_loaded('pdo_sqlite')) { $this->markTestSkipped('ext-pdo_sqlite is not installed'); }
+        $Router = new Router();
+        $Kernel = new HttpKernel($Router);
+        $Roles = new RolePermissionProvider();
+        $Roles->SetRole('maintainer', ['odyssey.plugins.manage']);
+        $Manager = new PluginManager();
+        $Manager->RegisterManifest(new PluginManifest('theme', '1.0.0'));
+        $Store = new SqlitePluginStateStore(new PDO('sqlite::memory:'));
+        (new OdysseyAdminRoutes($Router, new PluginAdministration($Manager, $Store), $Manager,
+            new AuthorizationChecker($Roles), new CsrfTokenManager(), Releases: [
+                new PluginManifest('theme', '1.1.0'),
+                new PluginManifest('theme', '2.0.0', PhpConstraint: '>=99.0'),
+            ]))->Register();
+        $Admin = new Principal(TestIds()->Generate(), ['maintainer']);
+        $Session = new Session(str_repeat('c', 64));
+        $Get = static fn (): Request => (new Request('GET', '/_odyssey'))
+            ->WithAttribute(Principal::class, $Admin)->WithAttribute(Session::class, $Session);
+        $Post = static fn (array $Data): Request => (new Request('POST', '/_odyssey/plugins',
+            ['content-type' => 'application/x-www-form-urlencoded'], http_build_query($Data)))
+            ->WithAttribute(Principal::class, $Admin)->WithAttribute(Session::class, $Session);
+        $Denied = $Kernel->Handle(new Request('GET', '/_odyssey'));
+        self::assertSame(401, $Denied->StatusCode);
+        self::assertStringNotContainsString('1.1.0', $Denied->Content);
+        $Page = $Kernel->Handle($Get());
+        self::assertSame(200, $Page->StatusCode);
+        self::assertSame('no-store', $Page->Header('cache-control'));
+        self::assertStringContainsString('1.1.0', $Page->Content);
+        self::assertStringContainsString('PHP or Odyssey version is incompatible', $Page->Content);
+        self::assertSame(0, $Store->Load()['revision']);
+        self::assertFalse($Manager->IsEnabled('theme'));
+        preg_match('/name="_csrf_token" value="([a-f0-9]{64})"/', $Page->Content, $Token);
+        // Another administrator saves after this page was rendered.
+        self::assertSame(1, $Store->Save(0, $Manager->ExportStates()));
+        self::assertSame(409, $Kernel->Handle($Post([
+            'plugin' => 'theme', 'operation' => 'enable', 'revision' => '0', '_csrf_token' => $Token[1],
+        ]))->StatusCode);
+        self::assertFalse($Manager->IsEnabled('theme'));
+        $Page = $Kernel->Handle($Get());
+        preg_match('/name="_csrf_token" value="([a-f0-9]{64})"/', $Page->Content, $Token);
+        self::assertSame(303, $Kernel->Handle($Post([
+            'plugin' => 'theme', 'operation' => 'enable', 'revision' => '1', '_csrf_token' => $Token[1],
+        ]))->StatusCode);
+        self::assertTrue($Manager->IsEnabled('theme'));
+        self::assertSame(2, $Store->Load()['revision']);
+        $Page = $Kernel->Handle($Get());
+        preg_match('/name="_csrf_token" value="([a-f0-9]{64})"/', $Page->Content, $Token);
+        self::assertSame(422, $Kernel->Handle($Post([
+            'plugin' => 'theme', 'operation' => 'update', 'revision' => '2', '_csrf_token' => $Token[1],
+        ]))->StatusCode);
+        self::assertSame(2, $Store->Load()['revision']);
+        self::assertSame('1.0.0', $Manager->Manifest('theme')->Version);
+    }
+
     public function testAdminEndpointsRequireExplicitRegistrationAndPermissionAndCsrf(): void
     {
         $Directory = sys_get_temp_dir() . '/ender-odyssey-' . bin2hex(random_bytes(6));

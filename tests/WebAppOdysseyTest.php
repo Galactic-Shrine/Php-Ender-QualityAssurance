@@ -15,18 +15,18 @@ final class WebAppOdysseyTest extends TestCase
     public function testWebApplicationAutomaticallySelectsOdyssey(): void
     {
         $Root = dirname(__DIR__);
-        $App = WebAppFactory::Create($Root, $Root . '/examples/webapp/templates', LoadDotenv: false);
+        $App = WebAppFactory::Create($Root, $Root . '/../Php-Ender-DemoWeb/templates', LoadDotEnv: false);
         try {
             $Container = $App->Runtime()->Services();
             self::assertInstanceOf(Environment::class, $Container->Get(Environment::class));
             self::assertInstanceOf(TemplateEngineInterface::class, $Container->Get(TemplateEngineInterface::class));
             self::assertInstanceOf(TemplateRenderer::class, $Container->Get(TemplateRenderer::class));
-            $App->Router()->Add(['GET'], '/', fn () => $App->View('home.odyssey', ['locale' => 'en', 'features' => []]));
+            $App->Router()->Add(['GET'], '/', fn () => $App->View('home/index.odyssey', ['locale' => 'en', 'features' => []]));
             $Response = $App->Handle(new Request('GET', '/'));
             self::assertSame(200, $Response->StatusCode);
             self::assertSame('text/html; charset=UTF-8', $Response->Header('content-type'));
             self::assertStringContainsString('Odyssey TE', $Response->Content);
-            self::assertStringContainsString('href="/assets/css/ender.css"', $Response->Content);
+            self::assertStringContainsString('href="/assets/styles/ender.css"', $Response->Content);
             self::assertSame('&lt;Web&gt;', $Container->Get(Environment::class)->RenderString('{{ title }}', ['title' => '<Web>']));
             self::assertSame('nosniff', $Response->Header('x-content-type-options'));
         } finally { $App->Terminate(); }
@@ -35,7 +35,7 @@ final class WebAppOdysseyTest extends TestCase
     public function testWebApplicationRegistersTranslationFilterAndEscapesTranslations(): void
     {
         $Root = dirname(__DIR__);
-        $App = WebAppFactory::Create($Root, $Root . '/examples/webapp/templates', LoadDotenv: false, Locale: 'fr');
+        $App = WebAppFactory::Create($Root, $Root . '/../Php-Ender-DemoWeb/templates', LoadDotEnv: false, Locale: 'fr');
         try {
             $Text = $App->Runtime()->Services()->Get(TextManager::class);
             $Text->addText('fr', 'page.welcome', '<Bienvenue>', 'messages');
@@ -48,7 +48,7 @@ final class WebAppOdysseyTest extends TestCase
     public function testNonWebFrameworkIsNotForcedToLoadAnyTemplateEngine(): void
     {
         $Root = dirname(__DIR__);
-        $Runtime = FrameworkFactory::Create($Root, LoadDotenv: false);
+        $Runtime = FrameworkFactory::Create($Root, LoadDotEnv: false);
         try {
             self::assertFalse($Runtime->Services()->Has(TemplateEngineInterface::class));
         } finally { $Runtime->Terminate(); }
@@ -77,7 +77,7 @@ final class WebAppOdysseyTest extends TestCase
     public function testTranslationFilterAcceptsParameterArraysAndEscapesOutput(): void
     {
         $Root = dirname(__DIR__);
-        $App = WebAppFactory::Create($Root, $Root . '/examples/webapp/templates', LoadDotenv: false, Locale: 'fr');
+        $App = WebAppFactory::Create($Root, $Root . '/../Php-Ender-DemoWeb/templates', LoadDotEnv: false, Locale: 'fr');
         try {
             $Text = $App->Runtime()->Services()->Get(TextManager::class);
             $Text->addText('fr', 'welcome.named', 'Bonjour {name}');

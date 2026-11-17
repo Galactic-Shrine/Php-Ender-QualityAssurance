@@ -343,7 +343,7 @@ final class MessagingAndPluginsTest extends TestCase
     public function test15ComponentManifestsDoNotRequireSymfonyOrTwig(): void
     {
     $Root = dirname(__DIR__);
-    foreach (glob($Root . '/src/GalacticShrine/Ender/*/*/composer.json') ?: [] as $Manifest) {
+    foreach (EnderPackageManifests() as $Manifest) {
         $Json = json_decode(file_get_contents($Manifest), true, flags: JSON_THROW_ON_ERROR);
         foreach (array_keys($Json['require'] ?? []) as $Dependency) {
             check(!str_starts_with($Dependency, 'symfony/'), 'Symfony dependency: ' . $Manifest);
@@ -420,7 +420,7 @@ final class MessagingAndPluginsTest extends TestCase
     public function test20CLIAndHTTPMessagesCanBeTranslatedWithoutCouplingToTextManager(): void
     {
     $Texts = new \GalacticShrine\Ender\TextManager\TextManager('en');
-    $Src = dirname(__DIR__) . '/src/GalacticShrine/Ender/Component/';
+    $Src = dirname(__DIR__, 2) . '/Php-Ender-';
     $Texts->loadFile($Src . 'Console/resources/console.fr.json');
     $Texts->loadFile($Src . 'HttpKernel/resources/http.fr.json');
     $App = new Application(Translator: $Texts, Locale: 'fr');

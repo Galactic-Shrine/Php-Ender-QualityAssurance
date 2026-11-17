@@ -11,8 +11,8 @@ use function GalacticShrine\Ender\Tests\Support\sampleDir;
 use function GalacticShrine\Ender\Tests\Support\withTmp;
 use function GalacticShrine\Ender\Tests\Support\TestIds;
 use function GalacticShrine\Ender\Tests\Support\TestPlugin;
-use GalacticShrine\Ender\Dotenv\Dotenv;
-use GalacticShrine\Ender\Dotenv\Exception\DotenvException;
+use GalacticShrine\Ender\DotEnv\DotEnv;
+use GalacticShrine\Ender\DotEnv\Exception\DotEnvException;
 use GalacticShrine\Ender\DependencyInjection\Container;
 use GalacticShrine\Ender\DependencyInjection\Exception\ContainerException;
 use GalacticShrine\Ender\DependencyInjection\Exception\ServiceNotFoundException;
@@ -62,8 +62,8 @@ final class ApplicationTest extends TestCase
     same($Resolver->Resolve(new \GalacticShrine\Ender\ExceptionBundle\Exception\LocalizedException('ender.error.generic'), $Texts, 'en'), 'An unexpected error occurred.');
     }
 
-    /** Dotenv quoted, unquoted, comments, exports and references */
-    public function test03DotenvQuotedUnquotedCommentsExportsAndReferences(): void
+    /** DotEnv quoted, unquoted, comments, exports and references */
+    public function test03DotEnvQuotedUnquotedCommentsExportsAndReferences(): void
     {
     $Text = <<<'ENV'
 # Intro
@@ -74,19 +74,19 @@ LITERAL='hello $APP_NAME'
 ESCAPED="the price is \$100"
 EMPTY=
 ENV;
-    $Parsed = (new Dotenv())->Parse($Text);
+    $Parsed = (new DotEnv())->Parse($Text);
     same($Parsed['APP_NAME'], 'Galactic Shrine');
     same($Parsed['APP_DEBUG'], 'true');
     same($Parsed['API_URL'], 'https://example.invalid/Galactic Shrine');
     same($Parsed['LITERAL'], 'hello $APP_NAME');
     same($Parsed['ESCAPED'], 'the price is $100');
     same($Parsed['EMPTY'], '');
-    throws(DotenvException::class, static fn () => (new Dotenv())->Parse('INVALID-LINE'));
-    throws(DotenvException::class, static fn () => (new Dotenv())->Parse('X="unterminated'));
+    throws(DotEnvException::class, static fn () => (new DotEnv())->Parse('INVALID-LINE'));
+    throws(DotEnvException::class, static fn () => (new DotEnv())->Parse('X="unterminated'));
     }
 
-    /** Dotenv Symfony-like precedence and existing environment protection */
-    public function test04DotenvSymfonyLikePrecedenceAndExistingEnvironmentProtection(): void
+    /** DotEnv Symfony-like precedence and existing environment protection */
+    public function test04DotEnvSymfonyLikePrecedenceAndExistingEnvironmentProtection(): void
     {
     withTmp(static function (string $Dir): void {
         file_put_contents($Dir . '/.env', "ENDER_TEST_ENV=base\nAPP_ENV=dev\nENDER_TEST_FOO=root\n");
@@ -100,12 +100,12 @@ ENV;
         }
         try {
             $_ENV['ENDER_TEST_FOO'] = 'OS';
-            $Loaded = (new Dotenv())->BootEnv($Dir);
+            $Loaded = (new DotEnv())->BootEnv($Dir);
             same($Loaded['ENDER_TEST_FOO'], 'dev_local');
             same($_ENV['ENDER_TEST_FOO'], 'OS');
             same($_ENV['ENDER_TEST_ENV'], 'base');
             same($_ENV['APP_ENV'], 'dev');
-            (new Dotenv())->BootEnv($Dir, OverrideExisting: true);
+            (new DotEnv())->BootEnv($Dir, OverrideExisting: true);
             same($_ENV['ENDER_TEST_FOO'], 'dev_local');
         } finally {
             foreach ($Previous as $Key => [$HadEnv, $ValueEnv, $HadServer, $ValueServer]) {
@@ -116,8 +116,8 @@ ENV;
     });
     }
 
-    /** Dotenv test environment skips .env.local */
-    public function test05DotenvTestEnvironmentSkipsEnvLocal(): void
+    /** DotEnv test environment skips .env.local */
+    public function test05DotEnvTestEnvironmentSkipsEnvLocal(): void
     {
     withTmp(static function (string $Dir): void {
         file_put_contents($Dir . '/.env', "ENDER_TEST_SPECIAL=base\nAPP_ENV=test\n");
@@ -126,7 +126,7 @@ ENV;
         $Previous = [$_ENV['APP_ENV'] ?? null, $_SERVER['APP_ENV'] ?? null];
         unset($_ENV['APP_ENV'], $_SERVER['APP_ENV']);
         try {
-            $Parsed = (new Dotenv())->BootEnv($Dir, OverrideExisting: true);
+            $Parsed = (new DotEnv())->BootEnv($Dir, OverrideExisting: true);
             same($Parsed['ENDER_TEST_SPECIAL'], 'for_tests');
         } finally {
             if ($Previous[0] === null) { unset($_ENV['APP_ENV']); } else { $_ENV['APP_ENV'] = $Previous[0]; }

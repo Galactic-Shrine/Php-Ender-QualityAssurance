@@ -9,15 +9,65 @@
     <testsuites>
         <testsuite name="Ender Framework">
             <directory suffix="Test.php">tests</directory>
-            <directory suffix="Test.php">projects/OdysseyTE/tests</directory>
-            <directory suffix="Test.php">projects/OdysseyTEAdmin/tests</directory>
-        </testsuite>
+            <directory suffix="Test.php">../Php-OdysseyTE/tests</directory>
+            <directory suffix="Test.php">../Php-OdysseyTEAdmin/tests</directory>
+            <directory suffix="Test.php">../Php-Ender-StorageMigration/tests</directory>
+        <directory suffix="Test.php">../Php-Ender-DoctrineDbal/tests</directory>
+<directory suffix="Test.php">../Php-Ender-DoctrineOrm/tests</directory>
+<directory suffix="Test.php">../Php-Ender-DoctrineMigrations/tests</directory>
+<directory suffix="Test.php">../Php-Ender-DoctrineGsId/tests</directory><directory suffix="Test.php">../Php-Ender-DoctrineConsole/tests</directory><directory suffix="Test.php">../Php-Ender-Application/tests</directory></testsuite>
     </testsuites>
-    <source>
-        <include>
-            <directory suffix=".php">src/GalacticShrine/Ender</directory>
-            <directory suffix=".php">projects/OdysseyTE/src</directory>
-            <directory suffix=".php">projects/OdysseyTEAdmin/src</directory>
-        </include>
-    </source>
+    <source><include>
+            <directory suffix=".php">../Php-OdysseyTE</directory>
+            <directory suffix=".php">../Php-OdysseyTEAdmin</directory>
+            <directory suffix=".php">../Php-Ender-AuthenticationRateLimiter</directory>
+            <directory suffix=".php">../Php-Ender-GsId</directory>
+            <directory suffix=".php">../Php-Ender-HttpRateLimiter</directory>
+            <directory suffix=".php">../Php-Ender-HttpSecurity</directory>
+            <directory suffix=".php">../Php-Ender-HttpSession</directory>
+            <directory suffix=".php">../Php-Ender-OdysseyBridge</directory>
+            <directory suffix=".php">../Php-Ender-OdysseyAdminBridge</directory>
+            <directory suffix=".php">../Php-Ender-OdysseyStorage</directory>
+            <directory suffix=".php">../Php-Ender-RabbitMqMessenger</directory>
+            <directory suffix=".php">../Php-Ender-RedisClient</directory>
+            <directory suffix=".php">../Php-Ender-RedisMessenger</directory>
+            <directory suffix=".php">../Php-Ender-RedisSession</directory>
+            <directory suffix=".php">../Php-Ender-SQLiteMessenger</directory>
+            <directory suffix=".php">../Php-Ender-SQLiteRateLimiter</directory>
+            <directory suffix=".php">../Php-Ender-SQLiteSession</directory>
+            <directory suffix=".php">../Php-Ender-StorageConfig</directory>
+            <directory suffix=".php">../Php-Ender-ExceptionBundle</directory>
+            <directory suffix=".php">../Php-Ender-FrameworkBundle</directory>
+            <directory suffix=".php">../Php-Ender-WebAppBundle</directory>
+            <directory suffix=".php">../Php-Ender-Asset</directory>
+            <directory suffix=".php">../Php-Ender-Authentication</directory>
+            <directory suffix=".php">../Php-Ender-Config</directory>
+            <directory suffix=".php">../Php-Ender-Console</directory>
+            <directory suffix=".php">../Php-Ender-Csrf</directory>
+            <directory suffix=".php">../Php-Ender-DependencyInjection</directory>
+            <directory suffix=".php">../Php-Ender-DotEnv</directory>
+            <directory suffix=".php">../Php-Ender-EventDispatcher</directory>
+            <directory suffix=".php">../Php-Ender-HttpFoundation</directory>
+            <directory suffix=".php">../Php-Ender-HttpKernel</directory>
+            <directory suffix=".php">../Php-Ender-Identity</directory>
+            <directory suffix=".php">../Php-Ender-Messenger</directory>
+            <directory suffix=".php">../Php-Ender-Plugins</directory>
+            <directory suffix=".php">../Php-Ender-RateLimiter</directory>
+            <directory suffix=".php">../Php-Ender-Routing</directory>
+            <directory suffix=".php">../Php-Ender-Runtime</directory>
+            <directory suffix=".php">../Php-Ender-Security</directory>
+            <directory suffix=".php">../Php-Ender-Session</directory>
+            <directory suffix=".php">../Php-Ender-Storage</directory>
+            <directory suffix=".php">../Php-Ender-Template</directory>
+            <directory suffix=".php">../Php-Ender-TextManager</directory>
+            <directory suffix=".php">../Php-Ender-Worker</directory>
+            <directory suffix=".php">../Php-Ender-IdentityContracts</directory>
+            <directory suffix=".php">../Php-Ender-TranslationContracts</directory>
+            <directory suffix=".php">../Php-Ender-Framework</directory>
+            <directory suffix=".php">../Php-Ender-WebApp</directory>
+            <directory suffix=".php">../Php-Ender-StorageMigration/src</directory>
+        <directory suffix=".php">../Php-Ender-DoctrineDbal/src</directory>
+<directory suffix=".php">../Php-Ender-DoctrineOrm/src</directory>
+<directory suffix=".php">../Php-Ender-DoctrineMigrations/src</directory>
+<directory suffix=".php">../Php-Ender-DoctrineGsId/src</directory><directory suffix=".php">../Php-Ender-DoctrineConsole/src</directory><directory suffix=".php">../Php-Ender-Application/src</directory></include></source>
 </phpunit>

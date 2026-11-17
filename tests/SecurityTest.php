@@ -63,7 +63,7 @@ final class SecurityTest extends TestCase
     public function testAccessDeniedCanBeTranslatedAndContainsNoRoleDetails(): void
     {
         $Translations = new TextManager('en');
-        $File = dirname(__DIR__) . '/src/GalacticShrine/Ender/Component/Security/resources/exceptions.fr.json';
+        $File = dirname(__DIR__) . '/../Php-Ender-Security/resources/exceptions.fr.json';
         $Translations->loadFile($File);
         $Error = new AccessDeniedException();
         self::assertSame("Acc\u{00e8}s refus\u{00e9}.", (new ExceptionMessageResolver())->Resolve($Error, $Translations, 'fr'));

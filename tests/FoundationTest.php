@@ -119,6 +119,9 @@ final class FoundationTest extends TestCase
     /** Missing XML/YAML extensions produce clear errors */
     public function test07MissingXMLYAMLExtensionsProduceClearErrors(): void
     {
+    if (class_exists(DOMDocument::class) && function_exists('yaml_parse')) {
+        $this->markTestSkipped('Absence-only test: both XML and YAML extensions are installed.');
+    }
     if (!class_exists(DOMDocument::class)) {
         throws(TextManagerException::class, static fn () => (new TextManager())->loadFile(sampleDir() . '/TextManager/en.xml'));
         withTmp(static function (string $dir): void {
@@ -211,7 +214,7 @@ final class FoundationTest extends TestCase
     public function test13ExceptionCatalogTranslationParametersAndFallback(): void
     {
     $catalog = new ExceptionCatalog();
-    $catalog->loadDirectory(dirname(__DIR__) . '/src/GalacticShrine/Ender/Bundle/ExceptionBundle/resources/TranslateException');
+    $catalog->loadDirectory(dirname(__DIR__) . '/../Php-Ender-ExceptionBundle/resources/TranslateException');
     same($catalog->render(new LocalizedException('Error.NotFound'), 'fr'), 'La ressource demandée est introuvable.');
     same($catalog->render(new LocalizedException('Error.InvalidArgument', ['name' => 'page']), 'fr'), 'Argument invalide : page.');
     same($catalog->render(new LocalizedException('Error.NotFound'), 'de'), 'The requested resource was not found.');
@@ -221,7 +224,7 @@ final class FoundationTest extends TestCase
     /** Package manifests: PHP 8.4 and no Symfony/Twig */
     public function test14PackageManifestsPHP84AndNoSymfonyTwig(): void
     {
-    foreach (glob(dirname(__DIR__) . '/src/GalacticShrine/Ender/*/*/composer.json') ?: [] as $file) {
+    foreach (EnderPackageManifests() as $file) {
         $manifest = json_decode(file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
         same($manifest['require']['php'], '^8.4');
         foreach (array_keys($manifest['require']) as $name) {
