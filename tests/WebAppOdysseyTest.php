@@ -15,7 +15,7 @@ final class WebAppOdysseyTest extends TestCase
     public function testWebApplicationAutomaticallySelectsOdyssey(): void
     {
         $Root = dirname(__DIR__);
-        $App = WebAppFactory::Create($Root, $Root . '/../Php-Ender-DemoWeb/templates', LoadDotEnv: false);
+        $App = WebAppFactory::Create($Root, $Root . '/../『Aide』 Demo/Php-Ender-DemoWeb/templates', LoadDotEnv: false);
         try {
             $Container = $App->Runtime()->Services();
             self::assertInstanceOf(Environment::class, $Container->Get(Environment::class));
@@ -35,7 +35,7 @@ final class WebAppOdysseyTest extends TestCase
     public function testWebApplicationRegistersTranslationFilterAndEscapesTranslations(): void
     {
         $Root = dirname(__DIR__);
-        $App = WebAppFactory::Create($Root, $Root . '/../Php-Ender-DemoWeb/templates', LoadDotEnv: false, Locale: 'fr');
+        $App = WebAppFactory::Create($Root, $Root . '/../『Aide』 Demo/Php-Ender-DemoWeb/templates', LoadDotEnv: false, Locale: 'fr');
         try {
             $Text = $App->Runtime()->Services()->Get(TextManager::class);
             $Text->addText('fr', 'page.welcome', '<Bienvenue>', 'messages');
@@ -77,7 +77,7 @@ final class WebAppOdysseyTest extends TestCase
     public function testTranslationFilterAcceptsParameterArraysAndEscapesOutput(): void
     {
         $Root = dirname(__DIR__);
-        $App = WebAppFactory::Create($Root, $Root . '/../Php-Ender-DemoWeb/templates', LoadDotEnv: false, Locale: 'fr');
+        $App = WebAppFactory::Create($Root, $Root . '/../『Aide』 Demo/Php-Ender-DemoWeb/templates', LoadDotEnv: false, Locale: 'fr');
         try {
             $Text = $App->Runtime()->Services()->Get(TextManager::class);
             $Text->addText('fr', 'welcome.named', 'Bonjour {name}');
