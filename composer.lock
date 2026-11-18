@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a1cf2f7ea9e7d24a5178962cea30cecc",
+    "content-hash": "79b6837d28f939f359201e5c717beef5",
     "packages": [
         {
             "name": "ender/asset",
@@ -1237,6 +1237,83 @@
     ],
     "packages-dev": [
         {
+            "name": "composer/semver",
+            "version": "3.6.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/composer/semver.git",
+                "reference": "d92543b7ede9c4ec6b59853cefb061e39866d2cf"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/composer/semver/zipball/d92543b7ede9c4ec6b59853cefb061e39866d2cf",
+                "reference": "d92543b7ede9c4ec6b59853cefb061e39866d2cf",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^5.3.2 || ^7.0 || ^8.0"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^1.11",
+                "symfony/phpunit-bridge": "^3 || ^7"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "3.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Composer\\Semver\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Nils Adermann",
+                    "email": "naderman@naderman.de",
+                    "homepage": "http://www.naderman.de"
+                },
+                {
+                    "name": "Jordi Boggiano",
+                    "email": "j.boggiano@seld.be",
+                    "homepage": "http://seld.be"
+                },
+                {
+                    "name": "Rob Bast",
+                    "email": "rob.bast@gmail.com",
+                    "homepage": "http://robbast.nl"
+                }
+            ],
+            "description": "Version comparison library that offers utilities, version constraint parsing and validation.",
+            "keywords": [
+                "semantic",
+                "semver",
+                "validation",
+                "versioning"
+            ],
+            "support": {
+                "irc": "ircs://irc.libera.chat:6697/composer",
+                "issues": "https://github.com/composer/semver/issues",
+                "source": "https://github.com/composer/semver/tree/3.6.0"
+            },
+            "funding": [
+                {
+                    "url": "https://packagist.com",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/composer",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-10-29T09:13:34+00:00"
+        },
+        {
             "name": "doctrine/collections",
             "version": "3.1.0",
             "source": {
@@ -2097,7 +2174,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-Application",
-                "reference": "945bb8c62ed79d38d88f801bc939cec86c33da28"
+                "reference": "e045e33d6c3ac35212a630ce60713ec8198a5425"
             },
             "require": {
                 "ender/console": "^0.1",
@@ -2112,8 +2189,10 @@
                 "phpunit/phpunit": "^13.4"
             },
             "suggest": {
+                "ender/devtool": "Development-only HTTP toolbar and profiler",
                 "ender/doctrine-dbal": "Required for SQLite/MySQL configuration storage",
                 "ender/http-kernel": "Required for API applications and RouteLoader",
+                "ender/recipes": "Declarative package configuration recipes",
                 "ender/webapp": "Required for WebKernel",
                 "ext-yaml": "Optional YAML application configuration"
             },
@@ -2132,6 +2211,63 @@
                 "BSD-3-Clause"
             ],
             "description": "Application lifecycle with authoritative MySQL, SQLite, JSON or YAML configuration.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "ender/devtool",
+            "version": "0.1.0",
+            "dist": {
+                "type": "path",
+                "url": "../Php-Ender-DevTool",
+                "reference": "71e4998d741071de026fafe67dce5b1dfea76073"
+            },
+            "require": {
+                "ender/application": "^0.1",
+                "ender/http-kernel": "^0.1",
+                "galactic-shrine/odyssey": "^0.1",
+                "php": "^8.4"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "GalacticShrine\\Ender\\DevTool\\": "src/"
+                }
+            },
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "description": "Ender development toolbar and request profiler using the selected configuration storage.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "ender/devtool-doctrine",
+            "version": "0.1.0",
+            "dist": {
+                "type": "path",
+                "url": "../Php-Ender-DevToolDoctrine",
+                "reference": "56ae0abc60d887bd0eca8410fffeca25321f2a4e"
+            },
+            "require": {
+                "ender/devtool": "^0.1",
+                "ender/doctrine-dbal": "^0.1",
+                "php": "^8.4"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "GalacticShrine\\Ender\\DevToolDoctrine\\": "src/"
+                }
+            },
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "description": "Optional Doctrine DBAL query collector for Ender DevTool.",
             "transport-options": {
                 "symlink": true,
                 "relative": true
@@ -2516,6 +2652,34 @@
                 }
             ],
             "description": "Atomic SQLite attempt counters for Ender rate limiter (single host).",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "ender/recipes",
+            "version": "0.1.0",
+            "dist": {
+                "type": "path",
+                "url": "../Php-Ender-Recipes",
+                "reference": "8a285934a4d899985d7f155ecb4c9c0c74a5dc68"
+            },
+            "require": {
+                "composer/semver": "^3.4",
+                "ender/application": "^0.1",
+                "php": "^8.4"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "GalacticShrine\\Ender\\Recipes\\": "src/"
+                }
+            },
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "description": "Declarative recipes with preview, conflict detection and versioned configuration storage.",
             "transport-options": {
                 "symlink": true,
                 "relative": true

@@ -18,3 +18,5 @@ Alpha.14 : les tests propres à DoctrineGsId et DoctrineConsole restent dans ces
 Alpha.15 : la suite inclut les tests du projet Application. Les quinze applications conservent leurs scénarios dans leurs propres tests/smoke.php ; le lanceur Workspace/tools/applications.php les exécute séparément. Les deux profils SQL disposent aussi de tests/database.php. Résultats : [VALIDATION-ALPHA15.md](../Php-Ender-Documentation/VALIDATION-ALPHA15.md).
 
 Alpha.16 : la configuration applicative complète est testée sur JSON, SQLite, YAML et MySQL. Les scénarios des applications utilisent des configurations isolées ; les cycles SQL utilisent réellement le stockage SQL sélectionné. Voir [VALIDATION-ALPHA16.md](../Php-Ender-Documentation/VALIDATION-ALPHA16.md).
+
+Alpha.17 : DevTool, son rendu OdysseyTE, le collecteur Doctrine et les recettes ont leurs tests dans leurs projets propres. La suite commune les exécute. Voir [VALIDATION-ALPHA17.md](../Php-Ender-Documentation/VALIDATION-ALPHA17.md).
