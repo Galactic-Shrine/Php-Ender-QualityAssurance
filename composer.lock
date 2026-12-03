@@ -352,21 +352,25 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-FrameworkBundle",
-                "reference": "86752e86bfc6bfe9d180a0af97c6c78d3d5af95e"
+                "reference": "d3d95249a9ebc911b06618f4ffe12e663815d52b"
             },
             "require": {
                 "ender/authentication": "^0.1",
                 "ender/config": "^0.1",
+                "ender/dependency-injection": "^0.1",
                 "ender/event-dispatcher": "^0.1",
+                "ender/http-foundation": "^0.1",
                 "ender/identity": "^0.1",
                 "ender/identity-gsid": "^0.1",
                 "ender/messenger": "^0.1",
                 "ender/plugins": "^0.1",
                 "ender/rate-limiter": "^0.1",
+                "ender/routing": "^0.1",
                 "ender/runtime": "^0.1",
                 "ender/security": "^0.1",
                 "ender/security-csrf": "^0.1",
                 "ender/session": "^0.1",
+                "ender/template": "^0.1",
                 "ender/text-manager": "^0.1",
                 "ender/worker": "^0.1",
                 "php": "^8.4"
@@ -386,7 +390,7 @@
                     "email": "kizuna@galactic-shrine.com"
                 }
             ],
-            "description": "Standard dependency-injection wiring for an Ender application using GsId and TextManager.",
+            "description": "Ender standard wiring and HTTP AbstractController helpers with optional template rendering.",
             "transport-options": {
                 "symlink": true,
                 "relative": true
@@ -2174,7 +2178,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-Application",
-                "reference": "e045e33d6c3ac35212a630ce60713ec8198a5425"
+                "reference": "4100d7db6f706f49c0d3de250dc8828786181fa6"
             },
             "require": {
                 "ender/console": "^0.1",
@@ -2191,6 +2195,7 @@
             "suggest": {
                 "ender/devtool": "Development-only HTTP toolbar and profiler",
                 "ender/doctrine-dbal": "Required for SQLite/MySQL configuration storage",
+                "ender/framework-bundle": "AbstractController helpers, automatically scoped by RouteLoader",
                 "ender/http-kernel": "Required for API applications and RouteLoader",
                 "ender/recipes": "Declarative package configuration recipes",
                 "ender/webapp": "Required for WebKernel",

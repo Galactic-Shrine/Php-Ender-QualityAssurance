@@ -15,7 +15,7 @@
         <directory suffix="Test.php">../Php-Ender-DoctrineDbal/tests</directory>
 <directory suffix="Test.php">../Php-Ender-DoctrineOrm/tests</directory>
 <directory suffix="Test.php">../Php-Ender-DoctrineMigrations/tests</directory>
-<directory suffix="Test.php">../Php-Ender-DoctrineGsId/tests</directory><directory suffix="Test.php">../Php-Ender-DoctrineConsole/tests</directory><directory suffix="Test.php">../Php-Ender-Application/tests</directory><directory suffix="Test.php">../Php-Ender-DevTool/tests</directory><directory suffix="Test.php">../Php-Ender-DevToolDoctrine/tests</directory><directory suffix="Test.php">../Php-Ender-Recipes/tests</directory></testsuite>
+<directory suffix="Test.php">../Php-Ender-DoctrineGsId/tests</directory><directory suffix="Test.php">../Php-Ender-DoctrineConsole/tests</directory><directory suffix="Test.php">../Php-Ender-Application/tests</directory><directory suffix="Test.php">../Php-Ender-DevTool/tests</directory><directory suffix="Test.php">../Php-Ender-DevToolDoctrine/tests</directory><directory suffix="Test.php">../Php-Ender-Recipes/tests</directory><directory suffix="Test.php">../Php-Ender-FrameworkBundle/tests</directory></testsuite>
     </testsuites>
     <source><include>
             <directory suffix=".php">../Php-OdysseyTE</directory>
