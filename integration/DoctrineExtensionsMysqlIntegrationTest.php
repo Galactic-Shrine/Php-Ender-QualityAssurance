@@ -12,11 +12,14 @@ use GalacticShrine\Ender\DoctrineDbal\ConnectionFactory;
 use GalacticShrine\Ender\DoctrineGsId\GsIdType;
 use GalacticShrine\Ender\DoctrineGsId\GsIdTypes;
 use GalacticShrine\Ender\DoctrineGsId\Tests\Fixtures\Record;
+use GalacticShrine\Ender\DoctrineGsId\Tests\Fixtures\BinaryRecord;
 use GalacticShrine\Ender\DoctrineMigrations\MigrationsFactory;
 use GalacticShrine\Ender\DoctrineOrm\EntityManagerFactory;
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 require_once dirname(__DIR__, 2) . '/Php-Ender-DoctrineGsId/tests/Fixtures/Record.php';
+require_once dirname(__DIR__, 2) . '/Php-Ender-DoctrineGsId/tests/Fixtures/BinaryRecord.php';
 
 /** Run only against a disposable schema, alongside the alpha.13 integration tests. */
 final class DoctrineExtensionsMysqlIntegrationTest extends TestCase
@@ -35,36 +38,52 @@ final class DoctrineExtensionsMysqlIntegrationTest extends TestCase
         ], (new Configuration())->setTypeProvider($Registry));
     }
 
-    public function testGsIdPrimaryAndForeignKeysPersistWithoutSchemaChurn(): void
+    public static function Mappings(): iterable
+    {
+        yield 'legacy hexadecimal' => [Record::class, 'ender_gsid_records', GsIdType::NAME, 'char(64)'];
+        yield 'default binary' => [BinaryRecord::class, 'ender_gsid_binary_records', GsIdTypes::DEFAULT, 'binary(32)'];
+    }
+
+    #[DataProvider('Mappings')]
+    public function testGsIdPrimaryAndForeignKeysPersistWithoutSchemaChurn(string $Class, string $Table, string $Type, string $SqlType): void
     {
         $Connection = $this->Connect();
-        self::assertFalse($Connection->createSchemaManager()->tablesExist(['ender_gsid_records']));
+        self::assertFalse($Connection->createSchemaManager()->tablesExist([$Table]));
         $Manager = EntityManagerFactory::Create($Connection, [dirname(__DIR__, 2) . '/Php-Ender-DoctrineGsId/tests/Fixtures']);
         try {
             $Schema = new SchemaTool($Manager);
-            $Metadata = $Manager->getMetadataFactory()->getAllMetadata();
+            $Metadata = [$Manager->getClassMetadata($Class)];
             $Schema->createSchema($Metadata);
-            $Parent = new Record('Parent 🌌'); $Child = new Record('Enfant'); $Child->Parent = $Parent;
+            foreach (['id', 'parent_id'] as $Column) {
+                self::assertSame($SqlType, $Connection->fetchOne(
+                    'SELECT COLUMN_TYPE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?',
+                    [$Table, $Column],
+                ));
+            }
+            $Parent = new $Class('Parent 🌌'); $Child = new $Class('Enfant'); $Child->Parent = $Parent;
+            $Child->Id = new \GalacticShrine\Ender\Bridge\GsId\GsIdIdentifier(
+                \GalacticShrine\GsId\GsId::fromBytes(str_repeat("\0\xFF\x80\x20", 8)),
+            );
             $Manager->persist($Parent); $Manager->persist($Child); $Manager->flush();
             $Id = $Child->Id; $Manager->clear();
-            $Loaded = $Manager->find(Record::class, $Id);
+            $Loaded = $Manager->find($Class, $Id);
             self::assertSame($Id->ToStorageString(), $Loaded->Id->ToStorageString());
             self::assertSame('Parent 🌌', $Loaded->Parent->Label);
-            self::assertSame($Id->ToStorageString(), $Connection->fetchOne(
-                'SELECT id FROM ender_gsid_records WHERE id = ?', [$Id], [GsIdType::NAME]));
+            self::assertSame($Type === GsIdTypes::DEFAULT ? $Id->ToGsId()->toBytes() : $Id->ToStorageString(), $Connection->fetchOne(
+                'SELECT id FROM ' . $Table . ' WHERE id = ?', [$Id], [$Type]));
             // Compare this fixture's schema only; stored configuration may share the test database.
             $Configuration = $Connection->getConfiguration();
             $PreviousFilter = $Configuration->getSchemaAssetsFilter();
-            $Configuration->setSchemaAssetsFilter(static fn (string $Name): bool => $Name === 'ender_gsid_records');
+            $Configuration->setSchemaAssetsFilter(static fn (string $Name): bool => $Name === $Table);
             try { self::assertSame([], $Schema->getUpdateSchemaSql($Metadata)); }
             finally { $Configuration->setSchemaAssetsFilter($PreviousFilter); }
             $Loaded->Label = 'Modifié'; $Manager->flush(); $Manager->clear();
-            self::assertSame('Modifié', $Manager->find(Record::class, $Id)->Label);
-            $Manager->remove($Manager->find(Record::class, $Id)); $Manager->flush();
-            self::assertNull($Manager->find(Record::class, $Id));
+            self::assertSame('Modifié', $Manager->find($Class, $Id)->Label);
+            $Manager->remove($Manager->find($Class, $Id)); $Manager->flush();
+            self::assertNull($Manager->find($Class, $Id));
         } finally {
             $Manager->clear();
-            $Connection->executeStatement('DROP TABLE IF EXISTS ender_gsid_records');
+            $Connection->executeStatement('DROP TABLE IF EXISTS ' . $Table);
             $Connection->close();
         }
     }
