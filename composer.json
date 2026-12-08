@@ -1,0 +1,30 @@
+{
+  "name": "galactic-shrine/ender-workspace",
+  "description": "Development workspace for independently publishable Ender packages",
+  "type": "project",
+  "license": "BSD-3-Clause",
+  "require": {
+    "php": "^8.4",
+    "ender/config": "0.1.0",
+    "ender/text-manager": "0.1.0",
+    "ender/exception-bundle": "0.1.0"
+  },
+  "repositories": [
+    {
+      "type": "path",
+      "url": "packages/*",
+      "options": {
+        "symlink": true,
+        "versions": {
+          "ender/config": "0.1.0",
+          "ender/text-manager": "0.1.0",
+          "ender/exception-bundle": "0.1.0"
+        }
+      }
+    }
+  ],
+  "scripts": {
+    "test": "@php tests/run.php",
+    "lint": "@php tools/lint.php"
+  }
+}
