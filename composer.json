@@ -24,7 +24,6 @@
         "ender/identity-gsid": "^0.1",
         "ender/messenger": "^0.1",
         "ender/odyssey-bridge": "^0.1",
-        "ender/plugins": "^0.1",
         "ender/rate-limiter": "^0.1",
         "ender/routing": "^0.1",
         "ender/runtime": "^0.1",
@@ -368,16 +367,6 @@
                 "symlink": true,
                 "versions": {
                     "ender/messenger": "0.1.0"
-                }
-            }
-        },
-        {
-            "type": "path",
-            "url": "../Php-Ender-Plugins",
-            "options": {
-                "symlink": true,
-                "versions": {
-                    "ender/plugins": "0.1.0"
                 }
             }
         },

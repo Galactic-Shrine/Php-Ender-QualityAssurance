@@ -26,10 +26,6 @@ use GalacticShrine\Ender\HttpKernel\Event\ResponseCreatedEvent;
 use GalacticShrine\Ender\Messenger\EnvelopeFactory;
 use GalacticShrine\Ender\Messenger\MessageBus;
 use GalacticShrine\Ender\Messenger\Transport\InMemoryTransport;
-use GalacticShrine\Ender\Plugin\PluginContext;
-use GalacticShrine\Ender\Plugin\PluginInterface;
-use GalacticShrine\Ender\Plugin\PluginManager;
-use GalacticShrine\Ender\Plugin\Exception\PluginException;
 use GalacticShrine\Ender\Routing\Router;
 use GalacticShrine\Ender\Runtime\Runtime;
 use GalacticShrine\Ender\Worker\Worker;
@@ -55,35 +51,6 @@ function TestIds(): IdentifierFactoryInterface
     };
 }
 
-/** @param list<string> $Dependencies */
-function TestPlugin(string $Name, array $Dependencies, ArrayObject $Log, bool $Fail = false): PluginInterface
-{
-    return new class($Name, $Dependencies, $Log, $Fail) implements PluginInterface {
-        /** @param list<string> $Dependencies */
-        public function __construct(
-            private string $Name,
-            private array $Dependencies,
-            private ArrayObject $Log,
-            private bool $Fail,
-        ) {}
-        public function GetName(): string { return $this->Name; }
-        public function GetDependencies(): array { return $this->Dependencies; }
-        public function Boot(PluginContext $Context): void
-        {
-            $this->Log->append('boot:' . $this->Name);
-            $Name = $this->Name;
-            $Log = $this->Log;
-            $Context->Listen(stdClass::class, static function () use ($Log, $Name): void {
-                $Log->append('event:' . $Name);
-            });
-            if ($this->Fail) { throw new RuntimeException('Simulated plugin error'); }
-        }
-        public function Shutdown(PluginContext $Context): void
-        {
-            $this->Log->append('stop:' . $this->Name);
-        }
-    };
-}
 
 trial('Events: priority, parent/interface listeners and propagation stop', static function (): void {
     $Events = new EventDispatcher();
@@ -114,50 +81,6 @@ trial('Events: listener removal and stable registration order', static function 
     check(!$Events->RemoveListener($A));
     $Events->Dispatch(new stdClass());
     same($Seen, [1, 2, 2]);
-});
-
-trial('Plugin lifecycle: dependencies, activation, cleanup and disabling', static function (): void {
-    $Events = new EventDispatcher();
-    $Log = new ArrayObject();
-    $Manager = new PluginManager(new Container(), $Events);
-    $Manager->Register(TestPlugin('base', [], $Log));
-    $Manager->Register(TestPlugin('tools', ['base'], $Log));
-    $Manager->Enable('tools');
-    same($Manager->Enabled(), ['base', 'tools']);
-    same($Log->getArrayCopy(), ['boot:base', 'boot:tools']);
-    $Events->Dispatch(new stdClass());
-    same(array_slice($Log->getArrayCopy(), 2), ['event:base', 'event:tools']);
-    throws(PluginException::class, static fn () => $Manager->Disable('base'));
-    $Manager->DisableAll();
-    same(array_slice($Log->getArrayCopy(), -2), ['stop:tools', 'stop:base']);
-    $Before = count($Log);
-    $Events->Dispatch(new stdClass());
-    same(count($Log), $Before);
-});
-
-trial('Plugin lifecycle: failure rolls back newly activated dependencies', static function (): void {
-    $Events = new EventDispatcher();
-    $Log = new ArrayObject();
-    $Manager = new PluginManager(new Container(), $Events);
-    $Manager->Register(TestPlugin('base', [], $Log));
-    $Manager->Register(TestPlugin('broken', ['base'], $Log, true));
-    throws(PluginException::class, static fn () => $Manager->Enable('broken'));
-    same($Manager->Enabled(), []);
-    same($Log->getArrayCopy(), ['boot:base', 'boot:broken', 'stop:base']);
-    $Before = count($Log);
-    $Events->Dispatch(new stdClass());
-    same(count($Log), $Before);
-});
-
-trial('Plugin lifecycle: cyclic and unknown dependency errors', static function (): void {
-    $Manager = new PluginManager(new Container(), new EventDispatcher());
-    $Log = new ArrayObject();
-    $Manager->Register(TestPlugin('a', ['b'], $Log));
-    $Manager->Register(TestPlugin('b', ['a'], $Log));
-    throws(PluginException::class, static fn () => $Manager->Enable('a'));
-    same($Manager->Enabled(), []);
-    throws(PluginException::class, static fn () => $Manager->Enable('missing'));
-    throws(PluginException::class, static fn () => $Manager->Register(TestPlugin('a', [], $Log)));
 });
 
 trial('Messaging: envelopes use pluggable IDs and queue acknowledges reliably', static function (): void {
@@ -331,11 +254,10 @@ trial('Runtime: boot/terminate order and cleanup on exceptions', static function
     check(!$Runtime->IsBooted());
 });
 
-trial('Standard framework binds plugin, events, messenger and GsId envelope factory', static function (): void {
+trial('Standard framework binds events, messenger and GsId envelope factory', static function (): void {
     $Runtime = FrameworkFactory::Create(sys_get_temp_dir(), false);
     $Container = $Runtime->Services();
     check($Container->Get(EventDispatcher::class) instanceof EventDispatcher);
-    check($Container->Get(PluginManager::class) instanceof PluginManager);
     check($Container->Get(MessageBus::class) instanceof MessageBus);
     check($Container->Get(Worker::class) instanceof Worker);
     check($Container->Get(EnvelopeFactory::class) instanceof EnvelopeFactory);
@@ -352,25 +274,6 @@ trial('Component manifests do not require Symfony or Twig', static function (): 
             check($Dependency !== 'twig/twig', 'Twig dependency: ' . $Manifest);
         }
     }
-});
-
-trial('Plugin context publishes scoped services and removes them after disable', static function (): void {
-    $Container = new Container();
-    $Manager = new PluginManager($Container, new EventDispatcher());
-    $Manager->Register(new class implements PluginInterface {
-        public function GetName(): string { return 'scoped'; }
-        public function GetDependencies(): array { return []; }
-        public function Boot(PluginContext $Context): void {
-            $Context->PublishService('scoped.service', (object) ['enabled' => true]);
-        }
-        public function Shutdown(PluginContext $Context): void {
-            check($Context->GetService('scoped.service')->enabled);
-        }
-    });
-    $Manager->Enable('scoped');
-    check($Container->Has('scoped.service'));
-    $Manager->Disable('scoped');
-    check(!$Container->Has('scoped.service'));
 });
 
 trial('In-memory queue rejects duplicate message identifiers', static function (): void {
@@ -413,8 +316,8 @@ trial('Runtime termination runs every cleanup even if one fails', static functio
 trial('CLI and HTTP messages can be translated without coupling to TextManager', static function (): void {
     $Texts = new \GalacticShrine\Ender\TextManager\TextManager('en');
     $Src = dirname(__DIR__, 2) . '/Php-Ender-';
-    $Texts->loadFile($Src . 'Console/resources/console.fr.json');
-    $Texts->loadFile($Src . 'HttpKernel/resources/http.fr.json');
+    $Texts->loadDirectory($Src . 'Console/Translate', targetDomain: 'console');
+    $Texts->loadFile($Src . 'HttpKernel/Translate/Exception.fr.json', domain: 'http');
     $App = new Application(Translator: $Texts, Locale: 'fr');
     $Output = new BufferedOutput();
     same($App->Run(['missing:command'], $Output), 1);

@@ -10,7 +10,6 @@ use function GalacticShrine\Ender\Tests\Support\throws;
 use function GalacticShrine\Ender\Tests\Support\sampleDir;
 use function GalacticShrine\Ender\Tests\Support\withTmp;
 use function GalacticShrine\Ender\Tests\Support\TestIds;
-use function GalacticShrine\Ender\Tests\Support\TestPlugin;
 use GalacticShrine\Ender\DotEnv\DotEnv;
 use GalacticShrine\Ender\DotEnv\Exception\DotEnvException;
 use GalacticShrine\Ender\DependencyInjection\Container;

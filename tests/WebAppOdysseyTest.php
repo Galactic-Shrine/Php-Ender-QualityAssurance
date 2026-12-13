@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 use GalacticShrine\Ender\WebAppBundle\WebAppFactory;
+use GalacticShrine\Ender\Asset\AssetPublisher;
 use GalacticShrine\Ender\FrameworkBundle\FrameworkFactory;
 use GalacticShrine\Ender\HttpFoundation\Request;
 use GalacticShrine\Ender\Template\TemplateEngineInterface;
@@ -9,6 +10,7 @@ use GalacticShrine\Ender\Template\TemplateRenderer;
 use GalacticShrine\Ender\TextManager\TextManager;
 use GalacticShrine\Odyssey\Environment\Environment;
 use PHPUnit\Framework\TestCase;
+use function GalacticShrine\Ender\Tests\Support\withTmp;
 
 final class WebAppOdysseyTest extends TestCase
 {
@@ -26,7 +28,7 @@ final class WebAppOdysseyTest extends TestCase
             self::assertSame(200, $Response->StatusCode);
             self::assertSame('text/html; charset=UTF-8', $Response->Header('content-type'));
             self::assertStringContainsString('Odyssey TE', $Response->Content);
-            self::assertStringContainsString('href="/assets/styles/ender.css"', $Response->Content);
+            self::assertMatchesRegularExpression('~href="/CSS/ender(?:\.[a-f0-9]{64})?\.css"~', $Response->Content);
             self::assertSame('&lt;Web&gt;', $Container->Get(Environment::class)->RenderString('{{ title }}', ['title' => '<Web>']));
             self::assertSame('nosniff', $Response->Header('x-content-type-options'));
         } finally { $App->Terminate(); }
@@ -43,6 +45,33 @@ final class WebAppOdysseyTest extends TestCase
                 ->RenderString('{{ "page.welcome" | trans }}');
             self::assertSame('&lt;Bienvenue&gt;', $Html);
         } finally { $App->Terminate(); }
+    }
+
+    public function testTheWebDemoResolvesItsVersionedStylesheetAfterPublication(): void
+    {
+        withTmp(function (string $Root): void {
+            $Demo = dirname(__DIR__, 2) . '/『Aide』 Demo/Php-Ender-DemoWeb';
+            mkdir($Root . '/config/packages', 0700, true);
+            mkdir($Root . '/assets/styles', 0700, true);
+            copy($Demo . '/config/packages/assets.json', $Root . '/config/packages/assets.json');
+            copy($Demo . '/assets/styles/ender.css', $Root . '/assets/styles/ender.css');
+            $Publisher = new AssetPublisher($Root);
+            self::assertSame(1, $Publisher->Install());
+            $Publisher->Publish();
+
+            $App = WebAppFactory::Create($Root, $Demo . '/templates', LoadDotEnv: false);
+            try {
+                $App->Router()->Add(['GET'], '/', fn () => $App->View('home/index.odyssey', ['locale' => 'en', 'features' => []]));
+                $Response = $App->Handle(new Request('GET', '/'));
+                $Checksum = hash_file('sha256', $Demo . '/assets/styles/ender.css');
+                $Url = '/CSS/ender.' . $Checksum . '.css';
+                self::assertSame(200, $Response->StatusCode);
+                self::assertStringContainsString('href="' . $Url . '"', $Response->Content);
+                self::assertSame($Checksum, hash_file('sha256', $Root . '/public' . $Url));
+            } finally {
+                $App->Terminate();
+            }
+        });
     }
 
     public function testNonWebFrameworkIsNotForcedToLoadAnyTemplateEngine(): void

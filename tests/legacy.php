@@ -62,7 +62,7 @@ function throws(string $expected, Closure $callback): void
 
 function sampleDir(): string
 {
-    return dirname(__DIR__) . '/../Php-Ender-TextManager/resources';
+    return dirname(__DIR__) . '/../Php-Ender-TextManager';
 }
 
 function withTmp(Closure $callback): void
@@ -109,7 +109,7 @@ trial('TextManager add/get and placeholders', static function (): void {
 
 trial('TextManager language/key validation', static function (): void {
     $texts = new TextManager();
-    foreach (['EN', 'eng', 'zh_hans', 'en_US', '1e'] as $invalid) {
+    foreach (['e', 'en/US', 'zh--Hans', 'en-US-GB', '1e'] as $invalid) {
         throws(TextManagerException::class, static fn () => $texts->addText($invalid, 'Hello', 'x'));
     }
     foreach (['A b', 'A-number', 'A.', 'A..B'] as $invalid) {
@@ -123,7 +123,7 @@ trial('TextManager read en.json and fr.json from directory', static function ():
     $texts = new TextManager();
     $texts->loadFiles(sampleDir());
     same($texts->getText('Welcome', 'fr'), 'Bienvenue dans Ender !');
-    same($texts->getText('Welcome', 'de'), 'Welcome to Ender!');
+    same($texts->getText('Welcome', 'qaa'), 'Welcome to Ender!');
 });
 
 trial('TextManager domains do not overwrite each other', static function (): void {
@@ -165,10 +165,10 @@ trial('TextManager XML and XLIFF conditional support', static function (): void 
     if (!class_exists(DOMDocument::class)) {
         skip("ext-dom is not installed; format parser cannot run");
     }
-    $texts->loadFile(sampleDir() . '/TextManager/en.xml');
+    $texts->loadFile(sampleDir() . '/Translate/Message.en.xml', domain: TextManager::DEFAULT_DOMAIN);
     same($texts->getText('Welcome', 'en'), 'Welcome to Ender!');
-    $texts->loadFile(sampleDir() . '/TextManager/news.en.xlf');
-    $texts->loadFile(sampleDir() . '/TextManager/news.fr.xliff');
+    $texts->loadFile(sampleDir() . '/Translate/News.en.xlf', domain: 'news');
+    $texts->loadFile(sampleDir() . '/Translate/News.fr.xliff', domain: 'news');
     same($texts->getText('News.Title', 'fr', 'news'), 'Dernieres nouvelles');
     same($texts->getText('News.Title', 'de', 'news'), 'Latest news');
     withTmp(static function (string $dir) use ($texts): void {
@@ -259,10 +259,10 @@ trial('ConfigFileStore XML optional support', static function (): void {
 
 trial('ExceptionCatalog translation, parameters and fallback', static function (): void {
     $catalog = new ExceptionCatalog();
-    $catalog->loadDirectory(dirname(__DIR__) . '/../Php-Ender-ExceptionBundle/resources/TranslateException');
+    $catalog->loadDirectory(dirname(__DIR__) . '/../Php-Ender-ExceptionBundle/Translate');
     same($catalog->render(new LocalizedException('Error.NotFound'), 'fr'), 'La ressource demandée est introuvable.');
     same($catalog->render(new LocalizedException('Error.InvalidArgument', ['name' => 'page']), 'fr'), 'Argument invalide : page.');
-    same($catalog->render(new LocalizedException('Error.NotFound'), 'de'), 'The requested resource was not found.');
+    same($catalog->render(new LocalizedException('Error.NotFound'), 'qaa'), 'The requested resource was not found.');
     same($catalog->render(new LocalizedException('Error.Missing'), 'fr'), 'Une erreur inattendue est survenue.');
 });
 
@@ -274,7 +274,9 @@ trial('Package manifests: PHP 8.4 and no Symfony/Twig', static function (): void
             check(!str_starts_with($name, 'symfony/'), 'Forbidden Symfony dependency in ' . $file);
             check($name !== 'twig/twig', 'Forbidden Twig dependency in ' . $file);
         }
-        if (($manifest['type'] ?? 'library') !== 'metapackage') { check(isset($manifest['autoload']['psr-4'])); }
+        if (in_array($manifest['name'], ['ender/recipes-official', 'ender/recipes-contrib'], true)) {
+            check(is_file(dirname($file) . '/catalog.json') && !isset($manifest['autoload']));
+        } elseif (($manifest['type'] ?? 'library') !== 'metapackage') { check(isset($manifest['autoload']['psr-4'])); }
     }
 });
 

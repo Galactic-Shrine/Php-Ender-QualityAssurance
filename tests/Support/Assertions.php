@@ -33,7 +33,7 @@ function throws(string $Expected, Closure $Callback): void
 
 function sampleDir(): string
 {
-    return dirname(__DIR__, 2) . '/../Php-Ender-TextManager/resources';
+    return dirname(__DIR__, 2) . '/../Php-Ender-TextManager';
 }
 
 function withTmp(Closure $Callback): void

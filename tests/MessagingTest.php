@@ -10,7 +10,6 @@ use function GalacticShrine\Ender\Tests\Support\throws;
 use function GalacticShrine\Ender\Tests\Support\sampleDir;
 use function GalacticShrine\Ender\Tests\Support\withTmp;
 use function GalacticShrine\Ender\Tests\Support\TestIds;
-use function GalacticShrine\Ender\Tests\Support\TestPlugin;
 use GalacticShrine\Ender\Console\Application;
 use GalacticShrine\Ender\Console\Command\InputCommandInterface;
 use GalacticShrine\Ender\Console\Input\Input;
@@ -35,15 +34,11 @@ use GalacticShrine\Ender\HttpKernel\Event\ResponseCreatedEvent;
 use GalacticShrine\Ender\Messenger\EnvelopeFactory;
 use GalacticShrine\Ender\Messenger\MessageBus;
 use GalacticShrine\Ender\Messenger\Transport\InMemoryTransport;
-use GalacticShrine\Ender\Plugin\PluginContext;
-use GalacticShrine\Ender\Plugin\PluginInterface;
-use GalacticShrine\Ender\Plugin\PluginManager;
-use GalacticShrine\Ender\Plugin\Exception\PluginException;
 use GalacticShrine\Ender\Routing\Router;
 use GalacticShrine\Ender\Runtime\Runtime;
 use GalacticShrine\Ender\Worker\Worker;
 
-final class MessagingAndPluginsTest extends TestCase
+final class MessagingTest extends TestCase
 {
     /** Events: priority, parent/interface listeners and propagation stop */
     public function test01EventsPriorityParentInterfaceListenersAndPropagationStop(): void
@@ -78,56 +73,6 @@ final class MessagingAndPluginsTest extends TestCase
     check(!$Events->RemoveListener($A));
     $Events->Dispatch(new stdClass());
     same($Seen, [1, 2, 2]);
-    }
-
-    /** Plugin lifecycle: dependencies, activation, cleanup and disabling */
-    public function test03PluginLifecycleDependenciesActivationCleanupAndDisabling(): void
-    {
-    $Events = new EventDispatcher();
-    $Log = new ArrayObject();
-    $Manager = new PluginManager(new Container(), $Events);
-    $Manager->Register(TestPlugin('base', [], $Log));
-    $Manager->Register(TestPlugin('tools', ['base'], $Log));
-    $Manager->Enable('tools');
-    same($Manager->Enabled(), ['base', 'tools']);
-    same($Log->getArrayCopy(), ['boot:base', 'boot:tools']);
-    $Events->Dispatch(new stdClass());
-    same(array_slice($Log->getArrayCopy(), 2), ['event:base', 'event:tools']);
-    throws(PluginException::class, static fn () => $Manager->Disable('base'));
-    $Manager->DisableAll();
-    same(array_slice($Log->getArrayCopy(), -2), ['stop:tools', 'stop:base']);
-    $Before = count($Log);
-    $Events->Dispatch(new stdClass());
-    same(count($Log), $Before);
-    }
-
-    /** Plugin lifecycle: failure rolls back newly activated dependencies */
-    public function test04PluginLifecycleFailureRollsBackNewlyActivatedDependencies(): void
-    {
-    $Events = new EventDispatcher();
-    $Log = new ArrayObject();
-    $Manager = new PluginManager(new Container(), $Events);
-    $Manager->Register(TestPlugin('base', [], $Log));
-    $Manager->Register(TestPlugin('broken', ['base'], $Log, true));
-    throws(PluginException::class, static fn () => $Manager->Enable('broken'));
-    same($Manager->Enabled(), []);
-    same($Log->getArrayCopy(), ['boot:base', 'boot:broken', 'stop:base']);
-    $Before = count($Log);
-    $Events->Dispatch(new stdClass());
-    same(count($Log), $Before);
-    }
-
-    /** Plugin lifecycle: cyclic and unknown dependency errors */
-    public function test05PluginLifecycleCyclicAndUnknownDependencyErrors(): void
-    {
-    $Manager = new PluginManager(new Container(), new EventDispatcher());
-    $Log = new ArrayObject();
-    $Manager->Register(TestPlugin('a', ['b'], $Log));
-    $Manager->Register(TestPlugin('b', ['a'], $Log));
-    throws(PluginException::class, static fn () => $Manager->Enable('a'));
-    same($Manager->Enabled(), []);
-    throws(PluginException::class, static fn () => $Manager->Enable('missing'));
-    throws(PluginException::class, static fn () => $Manager->Register(TestPlugin('a', [], $Log)));
     }
 
     /** Messaging: envelopes use pluggable IDs and queue acknowledges reliably */
@@ -325,13 +270,12 @@ final class MessagingAndPluginsTest extends TestCase
     check(!$Runtime->IsBooted());
     }
 
-    /** Standard framework binds plugin, events, messenger and GsId envelope factory */
-    public function test14StandardFrameworkBindsPluginEventsMessengerAndGsIdEnvelopeFactory(): void
+    /** Standard framework binds events, messenger and GsId envelope factory */
+    public function test14StandardFrameworkBindsEventsMessengerAndGsIdEnvelopeFactory(): void
     {
     $Runtime = FrameworkFactory::Create(sys_get_temp_dir(), false);
     $Container = $Runtime->Services();
     check($Container->Get(EventDispatcher::class) instanceof EventDispatcher);
-    check($Container->Get(PluginManager::class) instanceof PluginManager);
     check($Container->Get(MessageBus::class) instanceof MessageBus);
     check($Container->Get(Worker::class) instanceof Worker);
     check($Container->Get(EnvelopeFactory::class) instanceof EnvelopeFactory);
@@ -350,27 +294,6 @@ final class MessagingAndPluginsTest extends TestCase
             check($Dependency !== 'twig/twig', 'Twig dependency: ' . $Manifest);
         }
     }
-    }
-
-    /** Plugin context publishes scoped services and removes them after disable */
-    public function test16PluginContextPublishesScopedServicesAndRemovesThemAfterDisable(): void
-    {
-    $Container = new Container();
-    $Manager = new PluginManager($Container, new EventDispatcher());
-    $Manager->Register(new class implements PluginInterface {
-        public function GetName(): string { return 'scoped'; }
-        public function GetDependencies(): array { return []; }
-        public function Boot(PluginContext $Context): void {
-            $Context->PublishService('scoped.service', (object) ['enabled' => true]);
-        }
-        public function Shutdown(PluginContext $Context): void {
-            check($Context->GetService('scoped.service')->enabled);
-        }
-    });
-    $Manager->Enable('scoped');
-    check($Container->Has('scoped.service'));
-    $Manager->Disable('scoped');
-    check(!$Container->Has('scoped.service'));
     }
 
     /** In-memory queue rejects duplicate message identifiers */
@@ -421,8 +344,8 @@ final class MessagingAndPluginsTest extends TestCase
     {
     $Texts = new \GalacticShrine\Ender\TextManager\TextManager('en');
     $Src = dirname(__DIR__, 2) . '/Php-Ender-';
-    $Texts->loadFile($Src . 'Console/resources/console.fr.json');
-    $Texts->loadFile($Src . 'HttpKernel/resources/http.fr.json');
+    $Texts->loadDirectory($Src . 'Console/Translate', targetDomain: 'console');
+    $Texts->loadFile($Src . 'HttpKernel/Translate/Exception.fr.json', domain: 'http');
     $App = new Application(Translator: $Texts, Locale: 'fr');
     $Output = new BufferedOutput();
     same($App->Run(['missing:command'], $Output), 1);

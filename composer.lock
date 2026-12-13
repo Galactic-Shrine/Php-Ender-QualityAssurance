@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "79b6837d28f939f359201e5c717beef5",
+    "content-hash": "5e04d98fd78e7621fec2ac5c6617e40d",
     "packages": [
         {
             "name": "ender/asset",
@@ -12,9 +12,10 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-Asset",
-                "reference": "f864288e094d31efa2335e9447153e31a8b1b0ef"
+                "reference": "dae29a860e6fac331effde7034717b76d6b262cf"
             },
             "require": {
+                "galactic-shrine/translation-contracts": "^0.1",
                 "php": "^8.4"
             },
             "type": "library",
@@ -38,7 +39,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-Authentication",
-                "reference": "f75959884f265d3f6208afd3eeb099a0f6438593"
+                "reference": "bebb7816065b136cbe483932d8f5ad78a7173dbd"
             },
             "require": {
                 "ender/identity-contracts": "^0.1",
@@ -74,7 +75,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-AuthenticationRateLimiter",
-                "reference": "823de553bf86170b6e60efd4267e6bb83ee862cb"
+                "reference": "b0537cac52213dbe78632f4ad0885a6dfc9eb4d6"
             },
             "require": {
                 "ender/authentication": "^0.1",
@@ -108,9 +109,10 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-Config",
-                "reference": "065c01151f01f2760a2bd1ed16efea9ff9ebccd7"
+                "reference": "708cb77c4132cd5451313940fdaf82916f5596a2"
             },
             "require": {
+                "galactic-shrine/translation-contracts": "^0.1",
                 "php": "^8.4"
             },
             "suggest": {
@@ -144,7 +146,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-Console",
-                "reference": "0b3c6b6edc23cda05cbac65a1c920375a5f09fd1"
+                "reference": "5f70a566eaf5b705f567636cfd8600ce61c488c5"
             },
             "require": {
                 "galactic-shrine/translation-contracts": "^0.1",
@@ -177,9 +179,10 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-DependencyInjection",
-                "reference": "a9b950d13d58f3f1155720c2a406dd7aefb4d669"
+                "reference": "615107c5979d87bfff9291b9644813bbe3b69b91"
             },
             "require": {
+                "galactic-shrine/translation-contracts": "^0.1",
                 "php": "^8.4"
             },
             "type": "library",
@@ -209,9 +212,10 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-DotEnv",
-                "reference": "d9609222dc403a4909879024259deebb2c76eb41"
+                "reference": "5bdf0268198258ed0e4232c6508a01d1117bea3e"
             },
             "require": {
+                "galactic-shrine/translation-contracts": "^0.1",
                 "php": "^8.4"
             },
             "type": "library",
@@ -241,7 +245,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-EventDispatcher",
-                "reference": "5b8c7617527b65f24db7b1fd564658632277dfe1"
+                "reference": "507d3bfa1bb36c6b0902fa0086881310bc0943cd"
             },
             "require": {
                 "php": "^8.4"
@@ -273,7 +277,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-ExceptionBundle",
-                "reference": "79442d7fd57b016709c2164d0abb5f54684fb6c0"
+                "reference": "89e355c0b6414c931a3a921b6ee159a0755417a3"
             },
             "require": {
                 "ender/text-manager": "^0.1",
@@ -307,7 +311,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-Framework",
-                "reference": "6814d3d852a13fbe1f8e1b161feeb9b857cb68ca"
+                "reference": "378259e7dbf906101766c74430e8f7a1214ac096"
             },
             "require": {
                 "ender/authentication": "^0.1",
@@ -325,7 +329,6 @@
                 "ender/identity": "^0.1",
                 "ender/identity-gsid": "^0.1",
                 "ender/messenger": "^0.1",
-                "ender/plugins": "^0.1",
                 "ender/rate-limiter": "^0.1",
                 "ender/routing": "^0.1",
                 "ender/runtime": "^0.1",
@@ -352,18 +355,18 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-FrameworkBundle",
-                "reference": "d3d95249a9ebc911b06618f4ffe12e663815d52b"
+                "reference": "be27ae178bd0a9479f250ae741c631430a528bb5"
             },
             "require": {
                 "ender/authentication": "^0.1",
                 "ender/config": "^0.1",
                 "ender/dependency-injection": "^0.1",
                 "ender/event-dispatcher": "^0.1",
+                "ender/exception-bundle": "^0.1",
                 "ender/http-foundation": "^0.1",
                 "ender/identity": "^0.1",
                 "ender/identity-gsid": "^0.1",
                 "ender/messenger": "^0.1",
-                "ender/plugins": "^0.1",
                 "ender/rate-limiter": "^0.1",
                 "ender/routing": "^0.1",
                 "ender/runtime": "^0.1",
@@ -402,9 +405,10 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-HttpFoundation",
-                "reference": "6248bd2c5e08fdab2587f193061d083d235ecefc"
+                "reference": "90d9a57a47e2cd42816f69639096fce8c3c6b692"
             },
             "require": {
+                "galactic-shrine/translation-contracts": "^0.1",
                 "php": "^8.4"
             },
             "type": "library",
@@ -434,7 +438,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-HttpKernel",
-                "reference": "67d825c9cbab376c637a49f3c585acd2268e1167"
+                "reference": "89ac1caa6677d6d462fe58b335d189dc9d2d6e04"
             },
             "require": {
                 "ender/event-dispatcher": "^0.1",
@@ -470,7 +474,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-HttpRateLimiter",
-                "reference": "668207f97a038d0e36f485f1a6972d465138007a"
+                "reference": "bc04c8f260f901d39481d746ce76d277e33b5495"
             },
             "require": {
                 "ender/http-foundation": "^0.1",
@@ -506,7 +510,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-HttpSecurity",
-                "reference": "cafc4dfcca65b4bd6425db43dd4a699f3d48918d"
+                "reference": "e9f594c410182eb912086350b2ea62f68c51ec50"
             },
             "require": {
                 "ender/authentication": "^0.1",
@@ -545,7 +549,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-HttpSession",
-                "reference": "398fffba9730bc832fe3ae62b2f3c59c1b31e1b0"
+                "reference": "9d0d91c4201a03e41935085ae8ddfc57b8d22a50"
             },
             "require": {
                 "ender/http-foundation": "^0.1",
@@ -581,10 +585,11 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-Identity",
-                "reference": "eae4c8c4037fd0746435df147bf1ffb0e1294892"
+                "reference": "85efe42798724a9c65779c364dd62e7105fc2fed"
             },
             "require": {
                 "ender/identity-contracts": "^0.1",
+                "galactic-shrine/translation-contracts": "^0.1",
                 "php": "^8.4"
             },
             "type": "library",
@@ -614,7 +619,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-IdentityContracts",
-                "reference": "33fd5c43dcb9b0921869c32b2dcccc245f1d8bd3"
+                "reference": "f5fd307b9ebee30534e9c58d9cd9107d38cdd004"
             },
             "require": {
                 "php": "^8.4"
@@ -646,7 +651,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-GsId",
-                "reference": "97409058801b3504980aef24e6a537796f65db8e"
+                "reference": "392d8ca3d97d4498a52dc0103c8fb79f1bbff8a3"
             },
             "require": {
                 "ender/identity-contracts": "^0.1",
@@ -680,7 +685,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-Messenger",
-                "reference": "f203c6faf8abda76e9e39fbdb376b489cf238e03"
+                "reference": "e90604ad44c9967fbb612a0caa6f7a71131335d9"
             },
             "require": {
                 "ender/identity-contracts": "^0.1",
@@ -713,7 +718,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-OdysseyBridge",
-                "reference": "d8ba8911631015141bbbde152ea7410fda3b37d7"
+                "reference": "5b24a3012c68f378cf6b97bf5d35119f423a9597"
             },
             "require": {
                 "ender/template": "^0.1",
@@ -736,46 +741,12 @@
             }
         },
         {
-            "name": "ender/plugins",
-            "version": "0.1.0",
-            "dist": {
-                "type": "path",
-                "url": "../Php-Ender-Plugins",
-                "reference": "b3fbe68cd49b80aa5b4b1568f86021608bd11acc"
-            },
-            "require": {
-                "ender/dependency-injection": "^0.1",
-                "ender/event-dispatcher": "^0.1",
-                "php": "^8.4"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "GalacticShrine\\Ender\\Plugin\\": ""
-                }
-            },
-            "license": [
-                "BSD-3-Clause"
-            ],
-            "authors": [
-                {
-                    "name": "Damien James Ramon",
-                    "email": "kizuna@galactic-shrine.com"
-                }
-            ],
-            "description": "Explicitly registered, dependency-aware plugin lifecycle with cleanup.",
-            "transport-options": {
-                "symlink": true,
-                "relative": true
-            }
-        },
-        {
             "name": "ender/rate-limiter",
             "version": "0.1.0",
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-RateLimiter",
-                "reference": "9b2b08f170b46c30536dfce6a8fe9b0468eea8ad"
+                "reference": "cd5d8993153ed68c9652dbf20ad3f3b401ecc195"
             },
             "require": {
                 "php": "^8.4"
@@ -807,16 +778,17 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-Routing",
-                "reference": "63bff204377b3879a96f2e3fbf52d4878e7fd537"
+                "reference": "27431c21a97f4f93a05809f09612d7d2b4cee8a8"
             },
             "require": {
                 "ender/http-foundation": "^0.1",
+                "galactic-shrine/translation-contracts": "^0.1",
                 "php": "^8.4"
             },
             "type": "library",
             "autoload": {
                 "psr-4": {
-                    "GalacticShrine\\Ender\\Routing\\": ""
+                    "GalacticShrine\\Ender\\Routing\\": "src/"
                 }
             },
             "license": [
@@ -840,7 +812,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-Runtime",
-                "reference": "2b669037c051a9e78819887a7640d5692f536145"
+                "reference": "097c5b8e73b22890bce0692b1c60e93256072f75"
             },
             "require": {
                 "ender/dependency-injection": "^0.1",
@@ -874,7 +846,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-Security",
-                "reference": "1681e9327eb566cc03cb57015e91bdc23f7a4e16"
+                "reference": "43a8043686619267fcfe9e13bb61584a41fc05df"
             },
             "require": {
                 "ender/identity-contracts": "^0.1",
@@ -908,7 +880,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-Csrf",
-                "reference": "c89aff3673d3dfa564954070571d9b74bf9342c3"
+                "reference": "cab474c15b323a332f5161ef38c38ae4592024c0"
             },
             "require": {
                 "ender/session": "^0.1",
@@ -941,7 +913,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-Session",
-                "reference": "df40e74137f2a5f05f13eb7bf1cbd659bfdd3723"
+                "reference": "bf0e3299b43f301b98a84955c0b9717d90423f05"
             },
             "require": {
                 "galactic-shrine/translation-contracts": "^0.1",
@@ -974,7 +946,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-Template",
-                "reference": "348bab831f4ae109a9a6d6dfb1aeb7b319b154e6"
+                "reference": "db3620f51f607a3bf913e3002ff2129fc4d43efe"
             },
             "require": {
                 "php": "^8.4"
@@ -1000,14 +972,16 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-TextManager",
-                "reference": "566521a0251a14acabfcb96c022335060033675c"
+                "reference": "227adc144b859865734c4c8b362433265f56747e"
             },
             "require": {
                 "galactic-shrine/translation-contracts": "^0.1",
                 "php": "^8.4"
             },
             "suggest": {
-                "ext-dom": "XML and XLIFF translation catalogs"
+                "ext-dom": "XML and XLIFF translation catalogs",
+                "ext-intl": "ICU formatting and pluralization in YAML translations",
+                "ext-yaml": "YAML and YML translation catalogs"
             },
             "type": "library",
             "autoload": {
@@ -1024,7 +998,7 @@
                     "email": "kizuna@galactic-shrine.com"
                 }
             ],
-            "description": "Standalone multilingual text catalogs with JSON, XML and XLIFF support",
+            "description": "Standalone multilingual text catalogs with JSON, YAML, XML and XLIFF support",
             "transport-options": {
                 "symlink": true,
                 "relative": true
@@ -1036,12 +1010,12 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-WebApp",
-                "reference": "191c67ed86fe172c5c5051c28a689e4390ae2413"
+                "reference": "0f329840c5ee0cfb05e796155a8593c07b8f540a"
             },
             "require": {
                 "ender/framework": "^0.1",
                 "ender/odyssey-bridge": "^0.1",
-                "ender/webapp-bundle": "^0.1",
+                "ender/webapp-bundle": "^0.1.0-alpha.18",
                 "galactic-shrine/odyssey": "^0.1",
                 "php": "^8.4"
             },
@@ -1061,23 +1035,25 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-WebAppBundle",
-                "reference": "917d28a689a8ece7ccc5c126c705b307d0962699"
+                "reference": "73e8b02f9dc2cac8fcd23172665d8fd02354d72d"
             },
             "require": {
                 "ender/asset": "^0.1",
                 "ender/framework-bundle": "^0.1",
                 "ender/http-foundation": "^0.1",
-                "ender/http-kernel": "^0.1",
+                "ender/http-kernel": "^0.1.0-alpha.18",
                 "ender/http-security": "^0.1",
                 "ender/odyssey-bridge": "^0.1",
                 "ender/routing": "^0.1",
                 "ender/template": "^0.1",
+                "ender/text-manager": "^0.1",
+                "galactic-shrine/translation-contracts": "^0.1",
                 "php": "^8.4"
             },
             "type": "library",
             "autoload": {
                 "psr-4": {
-                    "GalacticShrine\\Ender\\WebAppBundle\\": ""
+                    "GalacticShrine\\Ender\\WebAppBundle\\": "src/"
                 }
             },
             "license": [
@@ -1095,7 +1071,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-Worker",
-                "reference": "5d563cfdf4b4183f72956dc52e6ff18550fdfb28"
+                "reference": "ac104f582dbf484c16f42ab3254cb68f7ae4ce7a"
             },
             "require": {
                 "ender/messenger": "^0.1",
@@ -1178,7 +1154,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-OdysseyTE",
-                "reference": "55197ce2ac18131677c495c8831eb5f6b7576225"
+                "reference": "64a3d62c5d7528537a7a679bede86385787ca93f"
             },
             "require": {
                 "php": "^8.4"
@@ -1212,7 +1188,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-TranslationContracts",
-                "reference": "0ca37d0ae820bbfe98eefdb92d215fa0b7d8f395"
+                "reference": "d1c338ce4f2c108a0e7047e1c935c640c437875e"
             },
             "require": {
                 "php": "^8.4"
@@ -2178,18 +2154,21 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-Application",
-                "reference": "4100d7db6f706f49c0d3de250dc8828786181fa6"
+                "reference": "08283878abcf41496fbc5b3567e0c19318c6771e"
             },
             "require": {
                 "ender/console": "^0.1",
                 "ender/dependency-injection": "^0.1",
                 "ender/dotenv": "^0.1",
+                "ender/exception-bundle": "^0.1",
                 "ender/runtime": "^0.1",
+                "ender/storage": "^0.1.0-alpha.18.2",
                 "ender/storage-config": "^0.1",
+                "ender/text-manager": "^0.1",
                 "php": "^8.4"
             },
             "require-dev": {
-                "ender/webapp": "^0.1",
+                "ender/webapp": "^0.1.0-alpha.18",
                 "phpunit/phpunit": "^13.4"
             },
             "suggest": {
@@ -2198,8 +2177,8 @@
                 "ender/framework-bundle": "AbstractController helpers, automatically scoped by RouteLoader",
                 "ender/http-kernel": "Required for API applications and RouteLoader",
                 "ender/recipes": "Declarative package configuration recipes",
-                "ender/webapp": "Required for WebKernel",
-                "ext-yaml": "Optional YAML application configuration"
+                "ender/webapp": "Required for WebKernel (0.1.0-alpha.18 or later)",
+                "ext-yaml": "Optional YAML application configuration and translation catalogs"
             },
             "type": "library",
             "autoload": {
@@ -2227,13 +2206,16 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-DevTool",
-                "reference": "71e4998d741071de026fafe67dce5b1dfea76073"
+                "reference": "9e6f7680eb68018f4d238cf344349b0d78d8656a"
             },
             "require": {
                 "ender/application": "^0.1",
                 "ender/http-kernel": "^0.1",
                 "galactic-shrine/odyssey": "^0.1",
                 "php": "^8.4"
+            },
+            "suggest": {
+                "ender/doctrine-dbal": "Required for relational MySQL/SQLite profile storage"
             },
             "type": "library",
             "autoload": {
@@ -2244,7 +2226,7 @@
             "license": [
                 "BSD-3-Clause"
             ],
-            "description": "Ender development toolbar and request profiler using the selected configuration storage.",
+            "description": "Ender development toolbar with relational SQL profile history and JSON/YAML file adapters.",
             "transport-options": {
                 "symlink": true,
                 "relative": true
@@ -2256,7 +2238,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-DevToolDoctrine",
-                "reference": "56ae0abc60d887bd0eca8410fffeca25321f2a4e"
+                "reference": "53f68dfaa439522f5b948d51ec955445937a65b0"
             },
             "require": {
                 "ender/devtool": "^0.1",
@@ -2284,7 +2266,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-DoctrineConsole",
-                "reference": "0eb7962f8e569ce80fdb1d79dd601e92ccb0ca5d"
+                "reference": "bd310375db31ff345ff114719eb29bc1cad425c5"
             },
             "require": {
                 "ender/console": "^0.1",
@@ -2320,11 +2302,11 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-DoctrineDbal",
-                "reference": "8b4476dea00083ebb308237955e79c877995f8fa"
+                "reference": "cc68a76948de5d9420cf4861ceb18089bc68b354"
             },
             "require": {
                 "doctrine/dbal": "^4.6",
-                "ender/storage": "^0.1",
+                "ender/storage": "^0.1.0-alpha.18.2",
                 "php": "^8.4"
             },
             "require-dev": {
@@ -2356,7 +2338,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-DoctrineGsId",
-                "reference": "93a13fb2904b47570c5b19d5343a28b3de079827"
+                "reference": "018b44c074f84b1d0f6e6b78efc9fda73d582402"
             },
             "require": {
                 "doctrine/dbal": "^4.6",
@@ -2382,7 +2364,7 @@
             "license": [
                 "BSD-3-Clause"
             ],
-            "description": "Optional Ender DoctrineGsId integration.",
+            "description": "Doctrine DBAL types for binary 256-bit GsId and legacy hexadecimal GsId storage.",
             "transport-options": {
                 "symlink": true,
                 "relative": true
@@ -2394,7 +2376,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-DoctrineMigrations",
-                "reference": "e706077004dfdf3fd2f05b3118f5290ca9dd7c01"
+                "reference": "6ebc48f6d22e5a150ea26cacc8df990b072f9798"
             },
             "require": {
                 "doctrine/migrations": "^3.9",
@@ -2430,7 +2412,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-DoctrineOrm",
-                "reference": "289296187cf3abaffafc02a1f5ae8a86f67353e5"
+                "reference": "79d9ea440bc33c3d844565b6117a8c9d08c43cae"
             },
             "require": {
                 "doctrine/orm": "^3.8",
@@ -2467,7 +2449,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-RabbitMqMessenger",
-                "reference": "a65c61b22a0358485359ce51fe6ad61146aa257a"
+                "reference": "9c1e9647725b626857a8cda70a6c0bc27bb3ea96"
             },
             "require": {
                 "ender/identity-contracts": "^0.1",
@@ -2504,7 +2486,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-RedisMessenger",
-                "reference": "90d94080c6e7c6052bb040382bfbc9134b3838a2"
+                "reference": "ab08b676003896b7165045579ed1ba8176412630"
             },
             "require": {
                 "ender/identity-contracts": "^0.1",
@@ -2539,7 +2521,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-SQLiteMessenger",
-                "reference": "2d3f9c40471e8555a708b526034eb5f73da088f1"
+                "reference": "0633347d6d8b864a88266c465677f261b7a49093"
             },
             "require": {
                 "ender/identity-contracts": "^0.1",
@@ -2574,7 +2556,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-OdysseyAdminBridge",
-                "reference": "6b1da9d676a4199ae709ecf444411765581409d8"
+                "reference": "ff9ee68c2974af762c232e7b86e58a9ca870085a"
             },
             "require": {
                 "ender/http-foundation": "^0.1",
@@ -2606,7 +2588,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-OdysseyStorage",
-                "reference": "a06dfa11f06ccb2bfc1d5d0af70d4765ac72cbc0"
+                "reference": "c5dc1b4b50fdbe18e515940af631526f6c976ecb"
             },
             "require": {
                 "ender/storage": "^0.1",
@@ -2634,7 +2616,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-SQLiteRateLimiter",
-                "reference": "05359bfdff17f5e97c12d36131dff0be66a915e9"
+                "reference": "57081b0848bc660b794516b9d1230b2e5e58da8e"
             },
             "require": {
                 "ender/rate-limiter": "^0.1",
@@ -2668,7 +2650,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-Recipes",
-                "reference": "8a285934a4d899985d7f155ecb4c9c0c74a5dc68"
+                "reference": "e9d47e16b113da10369c261d90597e90bb0172c6"
             },
             "require": {
                 "composer/semver": "^3.4",
@@ -2696,7 +2678,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-RedisClient",
-                "reference": "a6fce8352a8d872b6640b0f40f77b122addc44f0"
+                "reference": "9c45ed14cf850bdbd429e1b630c0298a10c866c0"
             },
             "require": {
                 "php": "^8.4"
@@ -2731,7 +2713,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-RedisSession",
-                "reference": "8c3671321ed9b8043b206c3c3cefe01271d42b87"
+                "reference": "cdbb1aa8171d2c7c67016084be0f004a7b255e28"
             },
             "require": {
                 "ender/redis-client": "^0.1",
@@ -2765,7 +2747,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-SQLiteSession",
-                "reference": "b5d7980599bc85773035f12b4b9fdbd33f6121c0"
+                "reference": "ca61a6fa3d7e8ead80892fcfc9a58a43beb96f94"
             },
             "require": {
                 "ender/session": "^0.1",
@@ -2799,9 +2781,10 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-Storage",
-                "reference": "5137e695cd63d7b6a61f413ea54032a5652d1598"
+                "reference": "711c18a107fe9e090ef9e7b48b71b4b0a53fab08"
             },
             "require": {
+                "galactic-shrine/translation-contracts": "^0.1",
                 "php": "^8.4"
             },
             "suggest": {
@@ -2830,7 +2813,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-StorageConfig",
-                "reference": "05d90be4df9217995e5ad2dcbb1c6925f6cbe535"
+                "reference": "600aad12ac0644e5d4cbd7467c46231d6a20a1fc"
             },
             "require": {
                 "ender/config": "^0.1",
@@ -2858,7 +2841,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-Ender-StorageMigration",
-                "reference": "7936dd5726d7d51dc6abab8dc6341ffb10ebbd01"
+                "reference": "18061abf79375775efeac83863a829973b3d344e"
             },
             "require": {
                 "ender/storage": "^0.1",
@@ -2893,7 +2876,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Php-OdysseyTEAdmin",
-                "reference": "292f616726f02b3ef99ec3a45fab3f797f170512"
+                "reference": "a6a868b0d60890b45907ea5a8c98afa6cea6e608"
             },
             "require": {
                 "galactic-shrine/odyssey": "^0.1",
@@ -6038,5 +6021,5 @@
         "php": "^8.4"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

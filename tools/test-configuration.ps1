@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([string] $Php84Directory = '', [string] $Php84ScanDirectory = '')
+param([string] $Php84Directory = '', [string] $Php84ScanDirectory = '', [switch] $DemosOnly)
 
 # Synthetic schemas on a disposable container only; never reads an application's environment.
 Set-StrictMode -Version Latest
@@ -9,7 +9,8 @@ $run = [Guid]::NewGuid().ToString('N').Substring(0, 12)
 $report = Join-Path $qaRoot "var/configuration-$run"
 $container = $null
 $variables = @('MYSQL_ROOT_PASSWORD', 'MYSQL_PWD', 'PHP_INI_SCAN_DIR', 'ENDER_TEST_CONFIG_MYSQL_HOST',
-    'ENDER_TEST_CONFIG_MYSQL_PORT', 'ENDER_TEST_CONFIG_MYSQL_DATABASE', 'ENDER_TEST_CONFIG_MYSQL_USER', 'ENDER_TEST_CONFIG_MYSQL_PASSWORD')
+    'ENDER_TEST_CONFIG_MYSQL_PORT', 'ENDER_TEST_CONFIG_MYSQL_DATABASE', 'ENDER_TEST_CONFIG_MYSQL_BUSINESS_DATABASE', 'ENDER_TEST_CONFIG_MYSQL_USER', 'ENDER_TEST_CONFIG_MYSQL_PASSWORD',
+    'DB_HOST', 'DB_PORT', 'DB_USER', 'DB_PASSWORD', 'ENDER_TEST_APP_DATABASE', 'ENDER_TEST_APPLICATION_SOURCE')
 $saved = @{}
 foreach ($name in $variables) { $saved[$name] = [Environment]::GetEnvironmentVariable($name, 'Process') }
 $location = Get-Location
@@ -54,20 +55,25 @@ try {
     foreach ($runtime in $runtimes) {
         $index++
         $env:ENDER_TEST_CONFIG_MYSQL_DATABASE = "ender_test_config_${run}_$index"
+        $env:ENDER_TEST_CONFIG_MYSQL_BUSINESS_DATABASE = "ender_test_business_${run}_$index"
         $sql = "CREATE DATABASE $env:ENDER_TEST_CONFIG_MYSQL_DATABASE CHARACTER SET utf8mb4;"
+        $sql += "CREATE DATABASE $env:ENDER_TEST_CONFIG_MYSQL_BUSINESS_DATABASE CHARACTER SET utf8mb4;"
         $sql += "CREATE USER IF NOT EXISTS 'ender_config_test'@'%' IDENTIFIED BY '$env:ENDER_TEST_CONFIG_MYSQL_PASSWORD';"
         $sql += "GRANT ALL ON $env:ENDER_TEST_CONFIG_MYSQL_DATABASE.* TO 'ender_config_test'@'%';"
+        $sql += "GRANT ALL ON $env:ENDER_TEST_CONFIG_MYSQL_BUSINESS_DATABASE.* TO 'ender_config_test'@'%';"
         $sql | & docker exec -i --env MYSQL_PWD $container mysql --user=root 2>&1 | Out-Null
         if ($LASTEXITCODE -ne 0) { throw 'Could not provision the isolated configuration schema.' }
         $sql = $null
         [Environment]::SetEnvironmentVariable('PHP_INI_SCAN_DIR', $runtime.scan, 'Process')
         $arguments = $runtime.arguments
         $version = & $runtime.executable @arguments -r 'echo PHP_VERSION;'
-        foreach ($suite in @('configuration', 'all')) {
+        $suites = @('configuration', 'all')
+        if ($DemosOnly) { $suites = @() }
+        foreach ($suite in $suites) {
             $junit = Join-Path $report "php-$version-$suite.xml"
             $arguments = @($runtime.arguments) + @('vendor/bin/phpunit', '--configuration', 'phpunit.xml', '--do-not-record-test-run-history', '--log-junit', $junit)
             if ($suite -eq 'configuration') {
-                $arguments += @('--filter', 'ConfigurationCacheTest|SqlConfigurationCacheTest|AttributeRoutingTest|DevelopmentErrorsTest|DevToolTest|testMysqlStoresAndReloadsCompleteConfiguration|testMysqlRecipeLifecycleAndProfileStorage', '--fail-on-skipped')
+                $arguments += @('--filter', 'SqlProfileStoreTest|SqlConfigurationStoreTest|DatabaseProfileTest|ConfigurationCacheTest|SqlConfigurationCacheTest|AttributeRoutingTest|ServiceDiscoveryTest|OfficialRecipeCoverageTest|DevelopmentErrorsTest|DevToolTest|testMysqlStoresAndReloadsCompleteConfiguration|testMysqlRecipeLifecycleAndProfileStorage', '--fail-on-skipped')
             }
             Write-Output "Validating $suite on PHP $version."
             & $runtime.executable @arguments
@@ -79,12 +85,27 @@ try {
             $results.Add($result)
             if ($code -ne 0) { throw "Validation failed on PHP $version ($suite)." }
         }
+        $env:DB_HOST = $env:ENDER_TEST_CONFIG_MYSQL_HOST
+        $env:DB_PORT = $env:ENDER_TEST_CONFIG_MYSQL_PORT
+        $env:DB_USER = $env:ENDER_TEST_CONFIG_MYSQL_USER
+        $env:DB_PASSWORD = $env:ENDER_TEST_CONFIG_MYSQL_PASSWORD
+        $env:ENDER_TEST_APP_DATABASE = $env:ENDER_TEST_CONFIG_MYSQL_DATABASE
+        $env:ENDER_TEST_APPLICATION_SOURCE = Join-Path (Split-Path $qaRoot -Parent) 'Php-Ender-Application'
+        foreach ($demo in @('MySQL', 'SQLite')) {
+            $demoTest = Join-Path (Split-Path $qaRoot -Parent) ("『Aide』 Demo/Php-Ender-Demo$demo/tests/database.php")
+            $arguments = @($runtime.arguments) + @($demoTest, '--tables')
+            & $runtime.executable @arguments
+            $code = $LASTEXITCODE
+            $results.Add([ordered]@{ php=$version; suite="demo-$demo-tables"; exitCode=$code })
+            if ($code -ne 0) { throw "Structured demo failed on PHP $version ($demo)." }
+        }
     }
     $success = $true
 } finally {
     if ($null -ne $container) {
         try {
-            $owner = Docker-Checked @('inspect', '--format', '{{ index .Config.Labels "ender.config-test" }}', $container)
+            $inspection = Docker-Checked @('inspect', $container) | ConvertFrom-Json
+            $owner = $inspection[0].Config.Labels.'ender.config-test'
             if ($owner -ne $run) { throw 'Container ownership mismatch.' }
             Docker-Checked @('rm', '--force', $container) | Out-Null
         } catch { $cleanup = $false; Write-Warning 'Isolated container cleanup requires inspection.' }

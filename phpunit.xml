@@ -51,7 +51,6 @@
             <directory suffix=".php">../Php-Ender-HttpKernel</directory>
             <directory suffix=".php">../Php-Ender-Identity</directory>
             <directory suffix=".php">../Php-Ender-Messenger</directory>
-            <directory suffix=".php">../Php-Ender-Plugins</directory>
             <directory suffix=".php">../Php-Ender-RateLimiter</directory>
             <directory suffix=".php">../Php-Ender-Routing</directory>
             <directory suffix=".php">../Php-Ender-Runtime</directory>
