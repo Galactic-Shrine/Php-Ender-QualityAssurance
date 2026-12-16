@@ -1,22 +1,40 @@
-# Ender — assurance qualité transversale
+<p align="center"><img src=".github/Images/EnderFramework.png" width="420" alt="Bannière Ender Framework, lettrage argenté et orbite violette" /></p>
 
-Ce projet contient les scénarios communs aux composants Ender, leurs fixtures, les tests de services externes et les outils de vérification. Les sources de production restent exclusivement dans les projets voisins.
+<h1 align="center"><img src=".github/Images/Favicon.png" width="36" height="36" align="middle" alt="Emblème violet d’Ender Framework" /> Galactic Shrine Ender Quality Assurance</h1>
 
-```powershell
-composer install
-composer run lint
-composer run test
-composer run test:integration
-```
+<p align="center"><strong>Nom court</strong> Ender Quality Assurance<br />
+<strong>Acronyme</strong> G.S.E.Q.A.<br />
+<strong>Langage</strong> PHP 8.4 minimum<br />
+<strong>Dépôt</strong> Php-Ender-QualityAssurance<br />
+<strong>Paquet Composer</strong> galactic-shrine/ender-quality-assurance</p>
 
-Les tests propres à Odyssey TE et Odyssey TE Admin restent dans leurs dossiers respectifs et sont inclus dans la suite commune. Les dépôts Composer path explicites relient les packages voisins. Le chargement passe par Composer, sans autoloader de secours masquant une dépendance manquante.
+<p align="center"><a href="README.en.md">English</a> | <strong>Français</strong></p>
 
-Les intégrations MySQL, Redis et RabbitMQ nécessitent leurs services et variables d'environnement ; voir [la documentation](../Php-Ender-Documentation/VALIDATION.md). Le Dockerfile de stockage utilise le contexte produit par [l'outil d'export](../Php-Ender-Workspace/README.md).
+<p align="center">
+  <img src="https://img.shields.io/badge/Statut-Alpha-805500?style=flat-square" alt="Statut · Alpha" />
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/Licence-BSD--3--Clause-21604A?style=flat-square" alt="Licence · BSD-3-Clause" /></a>
+  <!-- ALL-CONTRIBUTORS-BADGE:START -->
+  <a href="#contributeurs"><img src="https://img.shields.io/badge/all_contributors-1-orange.svg?style=flat-square" alt="All Contributors" /></a>
+  <!-- ALL-CONTRIBUTORS-BADGE:END -->
+</p>
 
-Alpha.14 : les tests propres à DoctrineGsId et DoctrineConsole restent dans ces projets. La suite commune les inclut ; les scénarios MySQL sont dans integration/DoctrineExtensionsMysqlIntegrationTest.php. Résultats et limites : [VALIDATION-ALPHA14.md](../Php-Ender-Documentation/VALIDATION-ALPHA14.md).
+<p align="center">Ender Quality Assurance vérifie que les composants d’Ender fonctionnent ensemble et avec Odyssey TE. Ses tests couvrent notamment les requêtes HTTP, la configuration, le stockage et les applications de démonstration. Les rapports identifient les sources et la version de PHP utilisées pour chaque série de tests. <strong>Ce projet est en version alpha et n’est pas destiné à la production.</strong></p>
 
-Alpha.15 : la suite inclut les tests du projet Application. Les quinze applications conservent leurs scénarios dans leurs propres tests/smoke.php ; le lanceur Workspace/tools/applications.php les exécute séparément. Les deux profils SQL disposent aussi de tests/database.php. Résultats : [VALIDATION-ALPHA15.md](../Php-Ender-Documentation/VALIDATION-ALPHA15.md).
+<h2 align="center"><a name="contributeurs"></a>Contributeurs</h2>
 
-Alpha.16 : la configuration applicative complète est testée sur JSON, SQLite, YAML et MySQL. Les scénarios des applications utilisent des configurations isolées ; les cycles SQL utilisent réellement le stockage SQL sélectionné. Voir [VALIDATION-ALPHA16.md](../Php-Ender-Documentation/VALIDATION-ALPHA16.md).
+<!-- ALL-CONTRIBUTORS-LIST:START -->
+<table align="center">
+  <tbody>
+    <tr>
+      <td align="center">
+        <a href="https://github.com/GsKizuna"><img src="https://avatars.githubusercontent.com/u/2974534?v=4&amp;s=80" width="80" alt=""/><br/><strong>GS Kizuna</strong></a><br/>
+        <a href="https://github.com/Galactic-Shrine/Php-Ender-QualityAssurance/commits?author=GsKizuna" title="Tests">⚠️ Tests</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<!-- ALL-CONTRIBUTORS-LIST:END -->
 
-Alpha.17 : DevTool, son rendu OdysseyTE, le collecteur Doctrine et les recettes ont leurs tests dans leurs projets propres. La suite commune les exécute. Voir [VALIDATION-ALPHA17.md](../Php-Ender-Documentation/VALIDATION-ALPHA17.md).
+<h2 align="center">Licence</h2>
+
+<p align="center"><a href="LICENSE.md">BSD-3-Clause</a> © 2026 ⋞Galactic-Shrine⋟</p>
