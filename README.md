@@ -5,6 +5,8 @@
 <p align="center"><strong>Nom court</strong> Ender Quality Assurance<br />
 <strong>Acronyme</strong> G.S.E.Q.A.<br />
 <strong>Langage</strong> PHP 8.4 minimum<br />
+<strong>Ender 1.x</strong> PHP 8.4 et 8.5<br />
+<strong>Tests avec le verrou actuel</strong> PHP 8.4.1 minimum<br />
 <strong>Dépôt</strong> Php-Ender-QualityAssurance<br />
 <strong>Paquet Composer</strong> galactic-shrine/ender-quality-assurance</p>
 
@@ -27,7 +29,7 @@
   <tbody>
     <tr>
       <td align="center">
-        <a href="https://github.com/GsKizuna"><img src="https://avatars.githubusercontent.com/u/2974534?v=4&amp;s=80" width="80" alt=""/><br/><strong>GS Kizuna</strong></a><br/>
+        <a href="https://github.com/GsKizuna"><img src="https://avatars.githubusercontent.com/u/2974534?v=4&amp;s=80" width="80" alt=""/><br/><strong>GsKizuna</strong></a><br/>
         <a href="https://github.com/Galactic-Shrine/Php-Ender-QualityAssurance/commits?author=GsKizuna" title="Tests">⚠️ Tests</a>
       </td>
     </tr>
